@@ -1,0 +1,83 @@
+# 図の文字の収まりを確かめるための架空サンプル（長い日本語・英数字混在・明示改行・ノード数の違い）。
+#   node tools/mv.mjs init layout-check --sample layout && node tools/mv.mjs audio layout-check && node tools/mv.mjs render layout-check && node tools/mv.mjs check layout-check
+# out/sheet-steps.jpg（途中段階）と out/sheet.jpg（完成状態）を目で確かめる。
+video:
+  id: layout-check
+  title: 図の文字の収まり確認
+  fps: 30
+  width: 1920
+  height: 1080
+  language: ja-JP
+theme: standard
+voice:
+  engine: aivisspeech
+  speaker: 1310138976
+  speed: 1.15
+  pause_after_ms: 200
+timing:
+  scene_lead_ms: 300
+  scene_tail_ms: 600
+scenes:
+  - id: l1
+    pattern: build
+    title: 競合で更新が消える
+    nodes:
+      - {id: n1, label: 最初の残高 1000円}
+      - {id: n2, label: 二人が同じ残高を読む}
+      - {id: n3, label: 二人とも1100円に更新}
+    mark: n3
+    mark_label: 100円の入金が1回分消える
+    segments:
+      - text: 最初の残高は千円です。
+        show: [n1]
+      - text: 二人が同じ残高を読みます。
+        show: [n2]
+      - text: 二人とも千百円に更新します。
+        show: [n3]
+      - text: 入金が一回分、消えてしまいます。
+        show: [mark]
+  - id: l2
+    pattern: build
+    title: 英数字と明示改行（5つ）
+    nodes:
+      - {id: n1, label: Controller}
+      - {id: n2, label: "Service\n（シングルトン）"}
+      - {id: n3, label: 共有フィールド count}
+      - {id: n4, label: HTTP/2 リクエスト}
+      - {id: n5, label: DB}
+    mark: n3
+    segments:
+      - text: 英数字が混ざる場合です。
+        show: [n1, n2]
+      - text: 五つ並べても、枠に収めます。
+        show: [n3, n4, n5]
+      - text: 囲みの言葉は、指定しなければ出しません。
+        show: [mark]
+  - id: l3
+    pattern: flow
+    title: 読み取りと書き込みの順番
+    actors: [スレッドA, 共有の残高, スレッドB]
+    messages:
+      - {id: m1, from: 0, to: 1, label: Aが1000円を読む}
+      - {id: m2, from: 2, to: 1, label: Bが1000円を読む}
+      - {id: m3, from: 0, to: 1, label: Aが1100円を書き込む}
+      - {id: m4, from: 2, to: 1, label: "Bも1100円を書き込む\n（Aの更新を上書き）", token: true}
+    segments:
+      - text: 登場するのは、二つのスレッドと、共有の残高です。
+        show: [actors]
+      - text: AとBが、同じ千円を読みます。
+        show: [m1, m2]
+      - text: Aが千百円を書き込み、
+        show: [m3]
+      - text: Bも千百円を書き込んで、Aの更新を上書きします。
+        show: [m4]
+  - id: l4
+    pattern: map
+    title: 6つの章（長い章名）
+    steps: [スレッドとは, シングルトンの落とし穴, 共有状態を持たない設計, ThreadLocal, 同期の使いどころ, まとめ]
+    current: 2
+    segments:
+      - text: 章の名前が長くても、箱の中で改行します。
+        show: [steps]
+      - text: 今いる章に色を付けます。
+        show: [current]

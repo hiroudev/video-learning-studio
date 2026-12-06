@@ -1,0 +1,17 @@
+# 決めたこと（質問の答え）。前回の答えは次回の選択肢の先頭に出す。
+series: {id: SERIES_ID, title: シリーズ名}
+confidentiality: internal   # internal（社内向けの一般的な内容）/ confidential（社外秘を含む）
+environment: personal-mac   # personal-mac / company-windows など（policy check の記録用）
+audience:
+  who: 対象者（例: 管理職・営業）
+  prior: 前提知識（例: 用語は知っている）
+goal: 見終わったらできること（例: 2案から理由をつけて選べる）
+minutes_per_episode: 8
+max_total_minutes: 60
+scope: sources_only         # sources_only / allow_general（資料外の一般知識で補う。出典を付ける）
+plan: null                  # 骨子で選んだ案（A / B）
+episodes: null              # 骨子を決めたら本数を入れる（公開時の series.total）
+theme: standard
+voice: aida-shigeru
+authors:
+  - {name: 作成者名, role: 制作}

@@ -1,0 +1,38 @@
+{
+  "name": "calm",
+  "label": "落ち着き（白と深緑・UD書体）",
+  "note": "読みやすさ優先。動きはゆっくり、角は立てる。研修・制度の説明向け",
+  "colors": {
+    "bg": "#FFFFFF",
+    "panel": "#F2F6F4",
+    "ink": "#1E2A27",
+    "sub": "#5A6864",
+    "line": "#C8D6D1",
+    "accent": "#0F766E",
+    "soft": "#E1F1EE",
+    "onAccent": "#FFFFFF",
+    "dim": "rgba(30,42,39,0.28)"
+  },
+  "font": {
+    "family": "BIZ UDPGothic",
+    "regular": "BIZUDPGothic_400Regular.ttf",
+    "bold": "BIZUDPGothic_700Bold.ttf"
+  },
+  "shape": {
+    "lineWidth": 4,
+    "radius": 0
+  },
+  "motion": {
+    "enterFrames": 22,
+    "ease": "inOutSine",
+    "rise": 0
+  },
+  "subtitle": {
+    "fill": "rgba(255,255,255,0.96)",
+    "color": "#1E2A27",
+    "radius": 0,
+    "size": 40,
+    "border": "#0F766E"
+  },
+  "imageStyle": "calm line illustration, white background, deep green accents, no text, no logos"
+}

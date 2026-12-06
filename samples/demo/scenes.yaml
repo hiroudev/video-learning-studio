@@ -1,0 +1,54 @@
+# 動作確認用の架空サンプル（doctor --full が使う）。内容はすべて架空。
+video:
+  id: demo
+  title: 確認用サンプル 問い合わせの流れ
+  fps: 30
+  width: 1920
+  height: 1080
+  language: ja-JP
+theme: standard
+voice:
+  engine: aivisspeech
+  speaker: 1310138976
+  speed: 1.05
+  pause_after_ms: 300
+timing:
+  scene_lead_ms: 400
+  scene_tail_ms: 700
+scenes:
+  - id: s1
+    pattern: question
+    chapter: はじめに
+    question: 問い合わせが減らないのは、なぜ？
+    answer: 原因は、回答までの流れの中にあります
+    segments:
+      - id: s1-1
+        text: 問い合わせが、なかなか減らない。
+        show: [question]
+      - id: s1-2
+        text: 原因は、回答までの流れの中にあります。
+        show: [answer]
+  - id: s2
+    pattern: build
+    chapter: 流れを見る
+    title: 回答までの流れ
+    nodes:
+      - {id: n1, label: 受付}
+      - {id: n2, label: 一次回答}
+      - {id: n3, label: 担当者へ転送}
+    mark: n3
+    segments:
+      - id: s2-1
+        text: 受付から一次回答へ進み、答えられないものは担当者へ転送されます。
+        show: [n1, n2, n3]
+      - id: s2-2
+        text: 時間がかかっているのは、この転送です。
+        show: [mark]
+  - id: s3
+    pattern: key
+    message: 転送の前に、よくある質問を確かめる
+    sub: 架空の例です
+    segments:
+      - id: s3-1
+        text: 転送の前に、よくある質問を確かめる。これが今回のまとめです。
+        show: [message, sub]

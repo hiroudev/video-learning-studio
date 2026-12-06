@@ -1,0 +1,22 @@
+{
+  "name": "video-learning-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "学習動画の制作スキル（/make-video）と道具",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.21"
+  },
+  "scripts": {
+    "mv": "node tools/mv.mjs",
+    "test": "node --test tests/",
+    "check-lock": "node tools/check-lock.mjs"
+  },
+  "dependencies": {
+    "7zip-bin": "5.2.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.9.1"
+  }
+}

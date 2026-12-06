@@ -1,0 +1,11 @@
+# 確認用（架空）
+project: {id: layout-check, title: 図の文字の収まり確認}
+series: null
+title: 図の文字の収まり確認
+subtitle: null
+audience: 動作確認用
+summary: 図の文字が枠に収まるかを確かめるための架空のサンプルです。
+authors:
+  - {name: 動作確認, role: 制作}
+notices: [内容は架空です]
+sources: []

@@ -1,0 +1,494 @@
+# 表現パターン集のカタログ動画（基本23パターン＋画像生成8）。例の内容と数字は架空。
+# 見た目は themes/*.json。 node build_audio.mjs catalog.yaml → cd app && node render.mjs <トンマナ>
+video:
+  id: pattern-catalog
+  title: 学習動画 表現パターン集
+  fps: 30
+  width: 1920
+  height: 1080
+voice:
+  engine: aivisspeech
+  speaker: 1310138976
+  speed: 1.08
+  pause_after_ms: 300
+timing:
+  scene_lead_ms: 400
+  scene_tail_ms: 800
+scenes:
+  - id: c00
+    pattern: key
+    message: 学習動画 表現パターン集
+    sub: 基本の23パターンと、画像生成を使う8つの型
+    segments:
+      - text: 学習動画の表現パターン集です。
+        show: [message]
+      - text: 基本の二十三パターンと、画像生成を使う型を、順に見ていきます。
+        narration: 基本の、にじゅうさんパターンと、画像生成を使う型を、順に見ていきます。
+        show: [sub]
+
+  # ---------------- 導入と構造
+  - id: c01
+    pattern: question
+    tag: 導入と構造　1 / 31
+    question: 問い合わせが減らないのは、なぜ？
+    answer: 問いを中央に出し、答えは同じ位置で示す
+    segments:
+      - text: 一つめは、問いと答えです。回の冒頭で関心をつくります。
+        narration: ひとつめは、問いと答えです。回の冒頭で、関心をつくります。
+        show: [question]
+      - text: 問いを中央に出し、少し間を置いてから、答えを同じ位置で示します。
+        show: [answer]
+
+  - id: c02
+    pattern: map
+    title: 全体地図と現在地
+    tag: 導入と構造　2 / 31
+    steps: [現状を知る, 原因を探す, 打ち手を選ぶ, 確かめる]
+    current: 1
+    segments:
+      - text: 回や章の見通しを、横一列の地図で示します。
+        narration: 回やしょうの見通しを、横一列の地図で示します。
+        show: [steps]
+      - text: 今いる章だけに色を付けます。章の頭でこの地図に戻ると、途中から見る人も迷いません。
+        narration: 今いるしょうだけに色を付けます。しょうの頭でこの地図に戻ると、途中から見る人も迷いません。
+        show: [current]
+
+  - id: c03
+    pattern: key
+    tag: 導入と構造　3 / 31
+    message: 改修の効果は、比較して確かめる
+    sub: 覚えてほしい1文だけを中央に
+    segments:
+      - text: キーメッセージは、章の結論を一文だけ、中央に置きます。
+        narration: キーメッセージは、しょうの結論を一文だけ、中央に置きます。
+        show: [message]
+      - text: 補足は下に小さく。言いたいことが二つあれば、シーンを分けます。
+        narration: 補足は下に小さく。言いたいことがふたつあれば、シーンを分けます。
+        show: [sub]
+
+  # ---------------- 図解
+  - id: c04
+    pattern: build
+    title: 段階ビルド図
+    tag: 図解　4 / 31
+    nodes:
+      - {id: n1, label: 受付}
+      - {id: n2, label: 一次回答}
+      - {id: n3, label: 担当者へ転送}
+      - {id: n4, label: 回答}
+    mark: n3
+    mark_label: 時間がかかる
+    segments:
+      - text: 仕組みを、ナレーションに合わせて一つずつ組み立てます。
+        narration: 仕組みを、ナレーションに合わせて、ひとつずつ組み立てます。
+        show: [n1, n2]
+      - text: 文が進むたびに、要素が一つ増えます。
+        narration: 文が進むたびに、要素がひとつ増えます。
+        show: [n3, n4]
+      - text: 最後に、注目したいところを線で囲みます。
+        show: [mark]
+
+  - id: c05
+    pattern: flow
+    title: 流れ・シーケンス
+    tag: 図解　5 / 31
+    actors: [画面, サーバー, データベース]
+    messages:
+      - {id: m1, from: 0, to: 1, label: 検索の依頼}
+      - {id: m2, from: 1, to: 2, label: 問い合わせ, token: true}
+      - {id: m3, from: 2, to: 1, label: 結果}
+      - {id: m4, from: 1, to: 0, label: 一覧を表示}
+    segments:
+      - text: やり取りの順番は、登場者を縦に並べて、矢印を上から順に引きます。
+        show: [actors, m1]
+      - text: データの流れそのものを見せたいときだけ、粒が経路を移動します。
+        show: [m2]
+      - text: 戻りの矢印で、結果が返る様子を示します。
+        show: [m3, m4]
+
+  - id: c06
+    pattern: layer
+    title: 階層・レイヤー
+    tag: 図解　6 / 31
+    layers: [画面, 業務ロジック, データアクセス, データベース]
+    focus: 1
+    segments:
+      - text: システムの層や組織の階層は、横長の層を下から積み上げます。
+        show: [layers]
+      - text: いま話している層だけを、明るくします。
+        show: [focus]
+
+  - id: c07
+    pattern: compare
+    title: 対応比較
+    tag: 図解　7 / 31
+    left: これまで
+    right: これから
+    rows:
+      - [手がかり, 担当者の経験, 共有した質問集]
+      - [一次回答, その場で判断, 質問集に沿って回答]
+      - [転送, 迷ったら転送, 質問集にないものだけ]
+    focus: 2
+    segments:
+      - text: 二つの状態は、項目の順番と尺度をそろえて、左右に並べます。
+        narration: ふたつの状態は、項目の順番と尺度をそろえて、左右に並べます。
+        show: [rows]
+      - text: 差がある行だけを強調します。
+        show: [focus]
+
+  - id: c08
+    pattern: matrix
+    title: 2×2 マトリクス
+    tag: 図解　8 / 31
+    xLabel: 効果
+    yLabel: 手間
+    points:
+      - {label: 手順書の整備, x: 0.78, y: 0.72}
+      - {label: 質問集の共有, x: 0.72, y: 0.25, focus: true}
+      - {label: 窓口の増員, x: 0.32, y: 0.8}
+      - {label: 掲示の見直し, x: 0.22, y: 0.3}
+    focusLabel: まず着手
+    notice: 例示です
+    segments:
+      - text: 優先順位や分類は、二本の軸と四つの区画で整理します。
+        narration: 優先順位や分類は、にほんの軸と、よっつの区画で整理します。
+        show: [axes, points]
+      - text: 注目する点だけ色を付けます。軸の意味と、例示か実測かは必ず書きます。
+        show: [focus]
+
+  - id: c09
+    pattern: bars
+    title: 数字で語る
+    tag: 図解　9 / 31
+    notice: 架空の数字です
+    unit: 件
+    items:
+      - {label: 1月, value: 96}
+      - {label: 2月, value: 104}
+      - {label: 3月, value: 146}
+      - {label: 4月, value: 112}
+    focus: 2
+    segments:
+      - text: 推移や比較は、棒グラフで示します。注目する値だけ色と数字を付けます。
+        show: [bars]
+      - text: 数字のカウントアップはせず、棒が伸びる程度の動きにとどめます。
+
+  - id: c10
+    pattern: tree
+    title: 分解ツリー
+    tag: 図解　10 / 31
+    root: 問い合わせ件数
+    children:
+      - {label: 新規の質問}
+      - {label: 同じ質問の再来, hot: true, children: [手順がわかりにくい, 回答が見つからない]}
+      - {label: 制度の変更}
+    segments:
+      - text: 数字は、左から右へ分解していきます。
+        show: [root, level1]
+      - text: 話している枝だけに色を付け、深さは三段までにします。
+        narration: 話している枝だけに色を付け、深さは、さんだんまでにします。
+        show: [level2]
+
+  - id: c25
+    pattern: camera
+    title: カメラワーク
+    tag: 図解　11 / 31
+    parts: [受付, 一次回答, 転送, 回答]
+    focus: 2
+    details: [担当者を探す, 状況を説明する, 返事を待つ]
+    segments:
+      - text: 全体図から一部へ寄って、細かいところを見せます。
+        show: [zoom]
+      - text: 見終わったら引いて、全体のどこだったかを確かめます。
+        show: [back]
+
+  # ---------------- 実物を使う
+  - id: c11
+    pattern: doc
+    title: 資料フォーカス
+    tag: 実物を使う　12 / 31
+    notice: 架空の数字です
+    cols: [月, 件数, 転送, 転送の割合, 平均の待ち時間]
+    rows:
+      - [1月, "320", "96", "30%", 1.2日]
+      - [2月, "305", "104", "34%", 1.4日]
+      - [3月, "340", "146", "43%", 2.1日]
+      - [4月, "330", "112", "34%", 1.5日]
+    focus: 2
+    segments:
+      - text: エクセルや帳票は、見慣れた見た目のまま映します。
+        show: [table]
+      - text: 見てほしい行を枠で囲み、一か所に目を集めます。
+        narration: 見てほしい行を枠で囲み、いっかしょに目を集めます。
+        show: [spot]
+
+  - id: c12
+    pattern: ui
+    title: 画面操作の再現
+    tag: 実物を使う　13 / 31
+    app: 経費精算（架空の画面）
+    menu: [申請, 承認, 履歴]
+    fields: [日付, 金額, 用途]
+    button: 申請する
+    segments:
+      - text: 社内ツールの操作は、画面とカーソルで再現します。
+        show: [cursor]
+      - text: 押す場所に枠を出して、操作の順番を追えるようにします。
+        show: [frame]
+
+  - id: c13
+    pattern: code
+    title: コードとターミナル
+    tag: 実物を使う　14 / 31
+    lines:
+      - "server:"
+      - "  port: 8080"
+      - "  timeout: 30"
+      - "  log_level: info"
+    focus: 2
+    change: "  timeout: 60"
+    segments:
+      - text: 設定やコードは、説明している行だけを強調します。
+        show: [focus]
+      - text: 変更した行だけを入れ替えると、どこを変えたかが追えます。
+        show: [change]
+
+  # ---------------- 場面と判断
+  - id: s01
+    pattern: shotfocus
+    title: 画面キャプチャで注目させる
+    tag: 実物を使う　15 / 31
+    image: shot_list
+    mask: [who, me]
+    steps: [search, new]
+    focus: row
+    segments:
+      - text: 実際の画面をキャプチャし、注目させたいところを重ねて示します。
+        show: [image]
+      - text: 個人名など映したくないところは、ぼかして伏せます。
+        show: [mask]
+      - text: 操作の順番は、番号と囲みで示します。
+        show: [steps]
+      - text: 見てほしい行だけを残し、周りを少し暗くします。
+        show: [focus]
+
+  - id: s02
+    pattern: shotclick
+    title: 画面キャプチャで操作を追う
+    tag: 実物を使う　16 / 31
+    image: shot_list
+    mask: [who, me]
+    target: new
+    label: ここから申請します
+    zoom: 1.6
+    segments:
+      - text: カーソルを動かし、押す場所を一度だけ示します。
+        show: [image, move]
+      - text: 小さいボタンは、少し寄って見せます。
+        show: [zoom, label]
+      - text: 囲みの位置は画面から自動で取るので、撮り直してもずれません。
+
+  - id: c14
+    pattern: talk
+    title: ミニシナリオ
+    tag: 場面と判断　17 / 31
+    bubbles: [この数字で十分ですか？, 先月と比べてみましょう]
+    point: 判断のポイントは「比べる」こと
+    segments:
+      - text: 現場の会話は、人のシルエットと吹き出しで見せます。
+        show: [b1]
+      - text: 話している人の吹き出しだけを出し、最後に判断のポイントを中央に置きます。
+        show: [b2, point]
+
+  - id: c15
+    pattern: decision
+    title: 判断フローと例外
+    tag: 場面と判断　18 / 31
+    question: 本番環境？
+    yes: 変更申請を出す
+    no: そのまま作業
+    exception: 障害対応中は事後申請
+    segments:
+      - text: 業務の判断基準は、分岐を上から順に開きます。
+        show: [q, yes, no]
+      - text: 例外の枝は、点線で別に扱います。
+        show: [exception]
+
+  - id: c16
+    pattern: worked
+    title: 手順の実演から類題へ
+    tag: 場面と判断　19 / 31
+    steps: [件数を月ごとに並べる, 転送の割合を出す, 多い月の理由を探す]
+    tries: [待ち時間を月ごとに並べる, 平均との差を出す, 長い月の理由は？]
+    segments:
+      - text: やり方を例題で見せてから、同じ形の類題を出します。
+        show: [steps]
+      - text: 類題の答えは、一時停止のあとに示します。
+        show: [tries]
+
+  - id: c17
+    pattern: timeline
+    title: タイムライン
+    tag: 場面と判断　20 / 31
+    events:
+      - {time: "9:00", label: 受付}
+      - {time: "10:30", label: 一次回答}
+      - {time: "13:00", label: 転送}
+      - {time: "15:00", label: 確認}
+      - {time: "17:30", label: 回答}
+    focus: 2
+    segments:
+      - text: 一日の流れや段階は、横の線に時刻と出来事を並べます。
+        show: [line]
+      - text: 注目する出来事へ、印が移動します。
+        show: [move]
+
+  # ---------------- 定着
+  - id: c18
+    pattern: recap
+    tag: 定着　21 / 31
+    heading: 今回のまとめ
+    items: [転送の割合を月ごとに見る, 多い月の理由を流れから探す, 質問集で転送を減らす]
+    segments:
+      - text: 回の最後は、振り返りです。
+        show: [head]
+      - text: 三つまでの項目を、行動に結びつく書き方で並べます。
+        narration: みっつまでの項目を、行動に結びつく書き方で並べます。
+        show: [items]
+
+  - id: c19
+    pattern: term
+    tag: 定着　22 / 31
+    word: コホート
+    reading: cohort
+    definition: 同じ時期に始めた人のまとまり
+    segments:
+      - text: 新しい用語は、中央に大きく出します。
+        show: [word]
+      - text: 定義は一文で、四十字程度までにします。
+        narration: 定義は一文で、よんじゅう字程度までにします。
+        show: [def]
+
+  - id: c20
+    pattern: next
+    tag: 定着　23 / 31
+    material: 補足教材：転送の割合を出す練習
+    segments:
+      - text: 動画の終わりに、補足教材で何ができるかを一行で案内します。
+        narration: 動画の終わりに、補足教材で何ができるかを、いちぎょうで案内します。
+        show: [link]
+
+  # ---------------- 画像生成を使う型（画像は images/images.json の ID で参照）
+  - id: g01
+    pattern: imgcover
+    image: cover
+    tag: 画像生成　24 / 31
+    heading: 問い合わせ対応を見直す
+    sub: 第3回　原因を探す
+    segments:
+      - text: 次は、画像生成を使う型です。まず、表紙と章扉。
+        narration: 次は、画像生成を使う型です。まず、表紙と、しょうとびら。
+        show: [band, title]
+      - text: 文字のない情景を生成し、題名はコードで重ねます。画像には文字を入れません。
+        show: [sub]
+
+  - id: g02
+    pattern: imgstyle
+    title: シリーズ共通のスタイル
+    tag: 画像生成　25 / 31
+    images: [cover, meeting, funnel]
+    rule: 同じ配色・同じ画風の指定で生成し、承認した画像を使い回す
+    segments:
+      - text: シリーズの画像は、同じ配色と画風の指定で生成して、見た目をそろえます。
+        show: [images]
+      - text: 承認した画像は台帳に記録して、使い回します。
+        show: [rule]
+
+  - id: g03
+    pattern: imgstage
+    image: meeting
+    tag: 画像生成　26 / 31
+    bubbles: [この数字で十分ですか？, 先月と比べてみましょう]
+    segments:
+      - text: 場面設定は、背景だけを生成します。
+      - text: 人物は図形のシルエットにして、吹き出しはコードで重ねます。
+        show: [b1, b2]
+
+  - id: g04
+    pattern: imgmeta
+    title: 比喩イラスト
+    tag: 画像生成　27 / 31
+    image: funnel_cut
+    steps: [問い合わせ, 一次回答で解決, 担当者へ転送]
+    segments:
+      - text: 抽象的な仕組みは、身近な物のイラストにたとえます。
+        show: [image]
+      - text: 横に正確な図を並べて、たとえとの対応を示します。
+        show: [steps]
+      - text: 図と並べる絵は背景を透過にし、背景ごと見せる情景と使い分けます。
+
+  - id: g05
+    pattern: imgnote
+    title: 注釈つきイラスト
+    tag: 画像生成　28 / 31
+    image: desk
+    callouts:
+      - {id: c1, x: 0.07, y: 0.33, w: 0.31, h: 0.43, label: 紙の書類, lx: 330, ly: 420}
+      - {id: c2, x: 0.43, y: 0.34, w: 0.35, h: 0.42, label: 検索に使う端末, lx: 1590, ly: 300}
+    segments:
+      - text: 情景の中の注目点は、囲みと引き出し線をコードで重ねます。
+        show: [image, c1]
+      - text: 画像を差し替えたら、囲みの位置も確かめ直します。
+        show: [c2]
+
+  - id: g06
+    pattern: imgquiz
+    tag: 画像生成　29 / 31
+    image: desk
+    question: この机で、時間がかかりそうなのはどこ？
+    answer: {x: 0.06, y: 0.31, w: 0.34, h: 0.48, label: 書類から探すところ}
+    segments:
+      - text: 同じ画像を、問いと解説の両方に使います。
+        show: [image, question]
+      - text: 少し考える時間を取ってから、
+        show: [wait]
+        pause_after_ms: 1500
+      - text: 答えの場所を囲みます。生成する枚数を抑えられます。
+        show: [answer]
+
+  - id: g07
+    pattern: imgba
+    title: Before / After の情景
+    tag: 画像生成　30 / 31
+    images: [desk, desk_after]
+    left: これまで
+    right: これから
+    diff: {x: 0.07, y: 0.33, w: 0.31, h: 0.43}
+    note: 同じ原画を部分編集して作るので、違いはこの場所だけ
+    segments:
+      - text: 前と後は、同じ原画を部分編集して二枚つくります。
+        narration: まえとあとは、同じ原画を部分編集して、にまいつくります。
+        show: [before, after]
+      - text: 比べたい場所以外は変わらないので、違いが一目でわかります。
+        show: [diff, note]
+
+  - id: g08
+    pattern: imgzoom
+    tag: 画像生成　31 / 31
+    image: cover
+    focus: [0.74, 0.6]
+    segments:
+      - text: 静止画には、ゆっくり寄る程度の動きだけを付けます。
+        show: [zoom]
+      - text: 寄りすぎて、主題が切れないように気をつけます。
+
+  - id: c99
+    pattern: key
+    message: 型を組み合わせて、1本をつくる
+    sub: 見た目はトンマナの設定で切り替えます
+    segments:
+      - text: これらの型を組み合わせて、一本の動画をつくります。
+        narration: これらの型を組み合わせて、いっぽんの動画をつくります。
+        show: [message]
+      - text: 見た目は、トンマナの設定で切り替えます。
+        show: [sub]

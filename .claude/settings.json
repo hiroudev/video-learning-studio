@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/mv.mjs\" usage collect", "timeout": 30}]}
+    ],
+    "SubagentStop": [
+      {"hooks": [{"type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/mv.mjs\" usage collect", "timeout": 30}]}
+    ]
+  }
+}

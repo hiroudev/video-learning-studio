@@ -1,0 +1,37 @@
+{
+  "name": "night",
+  "label": "濃色（技術テーマ向け）",
+  "note": "画面やコードが多い回向け。動きは短く、線は細く",
+  "colors": {
+    "bg": "#111A27",
+    "panel": "#1A2636",
+    "ink": "#E9EEF5",
+    "sub": "#9DABBE",
+    "line": "#33445C",
+    "accent": "#6FD3B0",
+    "soft": "#1E3A3A",
+    "onAccent": "#0E1620",
+    "dim": "rgba(5,10,16,0.62)"
+  },
+  "font": {
+    "family": "Noto Sans JP",
+    "regular": "NotoSansJP_400Regular.ttf",
+    "bold": "NotoSansJP_700Bold.ttf"
+  },
+  "shape": {
+    "lineWidth": 2,
+    "radius": 0
+  },
+  "motion": {
+    "enterFrames": 10,
+    "ease": "outCubic",
+    "rise": 0
+  },
+  "subtitle": {
+    "fill": "rgba(0,0,0,0.72)",
+    "color": "#FFFFFF",
+    "radius": 0,
+    "size": 40
+  },
+  "imageStyle": "dark technical illustration, deep blue night tones, mint highlights, no text, no logos"
+}

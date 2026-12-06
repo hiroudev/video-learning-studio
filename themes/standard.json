@@ -1,0 +1,37 @@
+{
+  "name": "standard",
+  "label": "標準（紺とオレンジ）",
+  "note": "紺とオレンジの落ち着いた配色。迷ったらこれ",
+  "colors": {
+    "bg": "#F5F7FA",
+    "panel": "#FFFFFF",
+    "ink": "#16294A",
+    "sub": "#5B6B82",
+    "line": "#C9D2DE",
+    "accent": "#E07A1F",
+    "soft": "#FFF0E0",
+    "onAccent": "#FFFFFF",
+    "dim": "rgba(22,41,74,0.40)"
+  },
+  "font": {
+    "family": "Noto Sans JP",
+    "regular": "NotoSansJP_400Regular.ttf",
+    "bold": "NotoSansJP_700Bold.ttf"
+  },
+  "shape": {
+    "lineWidth": 3,
+    "radius": 6
+  },
+  "motion": {
+    "enterFrames": 15,
+    "ease": "outCubic",
+    "rise": 0
+  },
+  "subtitle": {
+    "fill": "rgba(22,41,74,0.90)",
+    "color": "#FFFFFF",
+    "radius": 8,
+    "size": 40
+  },
+  "imageStyle": "flat illustration, soft daylight, muted navy and orange, no text, no logos"
+}

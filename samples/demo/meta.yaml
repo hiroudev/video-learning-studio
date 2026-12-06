@@ -1,0 +1,11 @@
+# 公開用バンドル（publish.json）の元。内容は架空。
+project: {id: demo, title: 動作確認}
+series: null
+title: 確認用サンプル
+subtitle: 問い合わせの流れ
+audience: 動作確認用
+summary: 制作環境の動作確認に使う架空のサンプルです。
+authors:
+  - {name: 動作確認, role: 制作}
+notices: [内容は架空です]
+sources: []

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>経費精算（架空のサンプル画面）</title>
+<style>
+@font-face{font-family:'Noto Sans JP';src:url(../../engine/public/fonts/NotoSansJP_400Regular.ttf);font-weight:400}
+@font-face{font-family:'Noto Sans JP';src:url(../../engine/public/fonts/NotoSansJP_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}body{margin:0;font:15px 'Noto Sans JP',sans-serif;color:#1f2937;background:#f3f4f6}
+header{height:52px;background:#1e3a5f;color:#fff;display:flex;align-items:center;padding:0 24px;gap:32px}
+header b{font-size:17px}header nav{display:flex;gap:24px;font-size:14px;opacity:.85}header .me{margin-left:auto;font-size:13px}
+main{display:flex}aside{width:200px;background:#fff;border-right:1px solid #e5e7eb;min-height:848px;padding:20px 0}
+aside a{display:block;padding:10px 24px;color:#374151;text-decoration:none}aside a.on{background:#eef2f7;font-weight:700;border-right:3px solid #1e3a5f}
+section{flex:1;padding:24px 32px}h1{font-size:22px;margin:0 0 18px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.bar input,.bar select{height:38px;border:1px solid #cbd5e1;border-radius:4px;padding:0 12px;font:inherit;background:#fff}
+.bar input{width:320px}.bar .sp{flex:1}
+.btn{height:38px;padding:0 18px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;font:inherit;display:inline-flex;align-items:center}
+.btn.pri{background:#1e3a5f;color:#fff;border-color:#1e3a5f}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e5e7eb}th{background:#f9fafb;font-size:13px;color:#6b7280;font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.st{font-size:13px}.st.ng{color:#b45309;font-weight:700}
+.foot{margin-top:14px;color:#6b7280;font-size:13px}
+</style></head><body>
+<header><b>経費精算</b><nav><span>申請</span><span>承認</span><span>レポート</span></nav><span class="me" id="me">山田 太郎（総務部）</span></header>
+<main><aside><a class="on" href="#">申請一覧</a><a href="#">新規申請</a><a href="#">下書き</a><a href="#">設定</a></aside>
+<section><h1>申請一覧</h1>
+<div class="bar"><input id="q" placeholder="件名・申請番号で検索"><select id="st"><option>すべての状態</option></select><span class="sp"></span><button class="btn">CSV出力</button><button class="btn pri" id="new">＋ 新規申請</button></div>
+<table id="list"><thead><tr><th>申請番号</th><th>申請者</th><th>件名</th><th>申請日</th><th style="text-align:right">金額</th><th>状態</th></tr></thead><tbody>
+<tr><td>E-1042</td><td class="who">佐藤 花子</td><td>出張旅費（大阪）</td><td>11/28</td><td class="n">38,420</td><td class="st">承認済み</td></tr>
+<tr><td>E-1043</td><td class="who">鈴木 一郎</td><td>書籍購入</td><td>11/29</td><td class="n">4,180</td><td class="st">承認待ち</td></tr>
+<tr id="ng"><td>E-1044</td><td class="who">高橋 次郎</td><td>会議費</td><td>12/01</td><td class="n">12,600</td><td class="st ng">差し戻し</td></tr>
+<tr><td>E-1045</td><td class="who">田中 美咲</td><td>交通費（11月分）</td><td>12/02</td><td class="n">6,930</td><td class="st">承認待ち</td></tr>
+<tr><td>E-1046</td><td class="who">伊藤 健</td><td>研修参加費</td><td>12/03</td><td class="n">22,000</td><td class="st">承認待ち</td></tr>
+
+<tr><td>E-1047</td><td class="who">中村 優</td><td>備品購入（マウス）</td><td>12/03</td><td class="n">3,280</td><td class="st">承認待ち</td></tr>
+<tr><td>E-1048</td><td class="who">小林 誠</td><td>出張旅費（名古屋）</td><td>12/04</td><td class="n">27,540</td><td class="st">承認待ち</td></tr>
+<tr><td>E-1049</td><td class="who">加藤 さくら</td><td>タクシー代</td><td>12/04</td><td class="n">2,860</td><td class="st">承認済み</td></tr>
+<tr><td>E-1050</td><td class="who">吉田 亮</td><td>セミナー参加費</td><td>12/05</td><td class="n">15,000</td><td class="st">承認待ち</td></tr>
+<tr><td>E-1051</td><td class="who">山本 結衣</td><td>交通費（11月分）</td><td>12/05</td><td class="n">5,120</td><td class="st">承認待ち</td></tr>
+<tr><td>E-1052</td><td class="who">松本 大輔</td><td>会議費</td><td>12/06</td><td class="n">9,800</td><td class="st">承認待ち</td></tr>
+</tbody></table><div class="foot">11件中 1〜11件を表示（架空のサンプル画面です）</div>
+</section></main></body></html>

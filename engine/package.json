@@ -1,0 +1,38 @@
+{
+  "name": "revideo-app",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "start": "revideo editor --projectFile ./src/project.tsx",
+    "render": "tsc && node dist/render.js"
+  },
+  "dependencies": {
+    "@revideo/core": "0.11.0",
+    "@revideo/2d": "0.11.0",
+    "@revideo/renderer": "0.11.0"
+  },
+  "devDependencies": {
+    "@revideo/ui": "0.11.0",
+    "@revideo/cli": "0.11.0",
+    "typescript": "5.5.4",
+    "vite": "^4.5"
+  },
+  "allowScripts": {
+    "puppeteer": true,
+    "esbuild": true,
+    "fsevents": true,
+    "@revideo/telemetry": false,
+    "@ffmpeg-installer/darwin-arm64": true,
+    "@ffprobe-installer/darwin-arm64": true,
+    "@ffmpeg-installer/darwin-x64": true,
+    "@ffprobe-installer/darwin-x64": true,
+    "@ffmpeg-installer/linux-x64": true,
+    "@ffprobe-installer/linux-x64": true,
+    "@ffmpeg-installer/linux-arm64": true,
+    "@ffprobe-installer/linux-arm64": true,
+    "@ffmpeg-installer/linux-arm": true,
+    "@ffprobe-installer/linux-arm": true,
+    "@ffmpeg-installer/linux-ia32": true,
+    "@ffprobe-installer/linux-ia32": true
+  }
+}

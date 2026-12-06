@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "レビュー結果",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "summary", "findings", "unchecked"],
+  "properties": {
+    "status": {"type": "string", "enum": ["ok", "findings"], "description": "直すべき指摘が無ければ ok"},
+    "summary": {"type": "string", "description": "全体の所見を1〜2文"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "location", "problem", "evidence", "suggestion"],
+        "properties": {
+          "severity": {"type": "string", "enum": ["high", "medium", "low"], "description": "high=事実の誤り・誤解を招く・公開不可、medium=わかりにくい、low=好み"},
+          "location": {"type": "string", "description": "シーン ID / segment ID、または骨子の回番号"},
+          "problem": {"type": "string"},
+          "evidence": {"type": "string", "description": "根拠（出典番号と資料の該当箇所、または画面のどこか）"},
+          "suggestion": {"type": "string"}
+        }
+      }
+    },
+    "unchecked": {"type": "array", "items": {"type": "string"}, "description": "確かめられなかったこと（資料が足りない等）"}
+  }
+}

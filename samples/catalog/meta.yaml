@@ -1,0 +1,11 @@
+# 表現パターン集（カタログ）の公開用メタ情報。内容は架空の見本。
+project: {id: pattern-catalog, title: 学習動画 表現パターン集}
+series: null
+title: 学習動画 表現パターン集
+subtitle: 基本の型と画像生成を使う型
+audience: 学習動画を作る人
+summary: 学習動画で使える表現の型を、架空の例で順に見せる見本です。型を選ぶときの参考にします。
+authors:
+  - {name: 制作チーム, role: 制作}
+notices: [例の内容と数字はすべて架空です]
+sources: []

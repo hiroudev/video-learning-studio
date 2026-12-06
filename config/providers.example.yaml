@@ -1,0 +1,32 @@
+# PC ごとの設定。setup が config/providers.yaml にコピーし、スキルが質問して埋める。
+# API キーやプロキシの認証情報はここに書かない（環境変数に入れる）。
+#
+# contract: company … 社内契約の送信先（社外秘の資料を送ってよい）。personal … 私用契約（社外秘は送らない）
+
+claude:
+  contract: personal        # この PC の Claude Code の契約（company / personal）
+
+review:                     # レビュー役
+  kind: codex-cli           # codex-cli / none
+  contract: personal
+  # 私用 Mac（Codex のサブスク）の例
+  model: gpt-6.1-sol
+  effort: medium
+  # 社用 Windows（Azure OpenAI）の例: ~/.codex/config.toml に profile を作り、ここで指定する
+  # profile: azure-review
+  timeout_sec: 900
+
+image:                      # 画像生成（必要なときだけ）
+  kind: manual              # codex-cli / manual / none
+  tool: M365 Copilot        # manual のとき、人が使うツールの名前（記録用）
+  contract: company
+
+tts:
+  url: http://127.0.0.1:10101
+  voice: aida-shigeru       # tools.lock.json の voices のキー
+  # engine_dir: C:/tools/AivisSpeech-Engine/Windows-x64   # 既存のエンジンを使うとき
+
+chrome: bundled             # bundled（Puppeteer の Chrome for Testing）または chrome.exe の絶対パス
+# codex_path: "C:\\Program Files\\…\\codex.exe"   # Codex の場所を指定するとき（既定は PATH から codex.exe → codex.cmd の順に探す）
+ffmpeg: auto                # auto（npm の OS 別の ffmpeg）または ffmpeg の絶対パス
+ffprobe: auto

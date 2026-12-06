@@ -1,0 +1,19 @@
+# 単価表（USD / 100万トークン）。費用レポートの「目安」に使う。請求額ではない。
+# Claude の単価は公式の料金表 https://platform.claude.com/docs/en/about-claude/pricing（2026-12-07 確認）。
+# 社用で別の契約単価がある場合はここを書き換える。単価が無いモデルは「算定不可」になる。
+effective: "2026-12-07"
+fx_jpy_per_usd: 150         # 為替は目安。必要に応じて更新する
+
+claude:
+  claude-opus-5-5:   {input: 4,    output: 20,   cache_write_5m: 5,     cache_write_1h: 8,    cache_read: 0.20}
+  claude-sonnet-5-5: {input: 2,    output: 10,   cache_write_5m: 2.5,   cache_write_1h: 4,    cache_read: 0.10}
+  claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_write_5m: 0.125, cache_write_1h: 0.20, cache_read: 0.01}   # プロンプト10万トークン以下
+  claude-fable-5-2:  {input: 8,    output: 40,   cache_write_5m: 10,    cache_write_1h: 16,   cache_read: 0.20}
+web_search_per_1000: 10
+
+codex:                      # レビュー役のモデル。社用の Azure OpenAI は契約の単価を入れる
+  gpt-6.1-sol: {input: null, cached_input: null, output: null}    # 未設定 → 算定不可
+
+images:                     # 1枚あたり（USD）。M365 Copilot はライセンス内なら 0
+  codex-cli: null
+  manual: 0

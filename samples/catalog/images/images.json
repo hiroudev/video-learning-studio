@@ -1,0 +1,122 @@
+{
+  "cover": {
+    "file": "images/approved/cover.png",
+    "source": "codex",
+    "model": "不明（codex の画像生成）",
+    "prompt": "やわらかい日差しのフラットなイラスト。落ち着いた紺・薄い灰色・少しのオレンジの配色。文字・数字・ロゴ・人物の顔を含めない。横長16:9。 内容: 社内の問い合わせ窓口があるオフィスのフロアを少し引いた視点で。人はいない。画面中央に広い余白",
+    "date": "2026-12-06",
+    "sha256": "bc4e587c837c2f3456e7f3821fc69b55a23a5ebe3942f15ba8f418ce52012b68",
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）",
+    "source_label": "Codex"
+  },
+  "desk": {
+    "file": "images/approved/desk.png",
+    "source": "codex",
+    "model": "不明（codex の画像生成）",
+    "prompt": "やわらかい日差しのフラットなイラスト。落ち着いた紺・薄い灰色・少しのオレンジの配色。文字・数字・ロゴ・人物の顔を含めない。横長16:9。 内容: 受付カウンターの机の上。左側に書類の山が高く積まれ、右側にノートパソコンと電話。人はいない",
+    "date": "2026-12-06",
+    "sha256": "8edda6139a4b5a9c72ce44a98c2da59bf5d0f681f96aa78a9512d5f70ddde5aa",
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）",
+    "source_label": "Codex"
+  },
+  "desk_after": {
+    "file": "images/approved/desk_after.png",
+    "source": "codex",
+    "model": "不明（codex の画像生成）",
+    "prompt": "添付の画像と同じ構図・同じ画風のまま、次の点だけを変えた画像を作ってください: 机の上の書類の山がなくなり、整理された薄いファイル立て一つになっている。それ以外は変えない。やわらかい日差しのフラットなイラスト。落ち着いた紺・薄い灰色・少しのオレンジの配色。文字・数字・ロゴ・人物の顔を含めない。横長16:9。",
+    "date": "2026-12-06",
+    "sha256": "a959352c610bf7977587e146b91464ab02d5ffe091bd6430c57298ffadb1e64b",
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）",
+    "source_label": "Codex"
+  },
+  "funnel": {
+    "file": "images/approved/funnel.png",
+    "source": "codex",
+    "model": "不明（codex の画像生成）",
+    "prompt": "やわらかい日差しのフラットなイラスト。落ち着いた紺・薄い灰色・少しのオレンジの配色。文字・数字・ロゴ・人物の顔を含めない。横長16:9。 内容: 大きなじょうご（漏斗）が一つ、上から小さな丸い玉がたくさん入り、下から少しだけ出てくる様子。背景は無地",
+    "date": "2026-12-06",
+    "sha256": "37a2944b02b0dd47f14072a7769e7566c6e0ef10d863781f8e3981668b01321e",
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）",
+    "source_label": "Codex"
+  },
+  "funnel_cut": {
+    "source": "codex",
+    "model": "不明（codex の画像生成）",
+    "prompt": "フラットなイラスト。落ち着いた紺・薄い灰色・少しのオレンジの配色。文字・数字・ロゴを含めない。背景は純白の無地で、床・影・地面・枠を描かない。主題だけを中央に。正方形。 内容: じょうごにたくさんの玉が入り、下の口から少しだけ玉が出てくる比喩イラスト",
+    "date": "2026-12-07",
+    "file": "images/approved/funnel_cut.png",
+    "transparent": true,
+    "sha256": "aa134b3c346569f3010725cf0e8958796182463be9421e4b00008962fca55070",
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）",
+    "source_label": "Codex"
+  },
+  "meeting": {
+    "file": "images/approved/meeting.png",
+    "source": "codex",
+    "model": "不明（codex の画像生成）",
+    "prompt": "やわらかい日差しのフラットなイラスト。落ち着いた紺・薄い灰色・少しのオレンジの配色。文字・数字・ロゴ・人物の顔を含めない。横長16:9。 内容: 小さな会議室の背景。机と椅子とホワイトボード（白紙）。人はいない。下半分は床と机で、人物を手前に重ねられるよう空けておく",
+    "date": "2026-12-06",
+    "sha256": "c883ac41004551463505e620beefb2c1720d7317a9d37eb9cdd6670b848dd249",
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）",
+    "source_label": "Codex"
+  },
+  "shot_list": {
+    "file": "images/approved/shot_list.png",
+    "source": "capture",
+    "url": "samples/catalog/expense.html",
+    "date": "2026-12-07",
+    "sha256": "dc1a5d4a49bf1dd8ddb6eeef44d5596956a1d3b0c0713d6ac8032f9e928462a8",
+    "boxes": {
+      "search": [
+        0.145,
+        0.14,
+        0.2,
+        0.0422
+      ],
+      "new": [
+        0.9073,
+        0.14,
+        0.0727,
+        0.0422
+      ],
+      "row": [
+        0.1453,
+        0.3517,
+        0.8344,
+        0.0511
+      ],
+      "who": [
+        0.2629,
+        0.2494,
+        0.1553,
+        0.5622
+      ],
+      "status": [
+        0.8621,
+        0.3517,
+        0.1176,
+        0.0511
+      ],
+      "table": [
+        0.145,
+        0.2,
+        0.835,
+        0.6122
+      ],
+      "me": [
+        0.91,
+        0.0183,
+        0.075,
+        0.0211
+      ]
+    },
+    "approved": true,
+    "approved_by": "カタログ（架空の見本）"
+  }
+}

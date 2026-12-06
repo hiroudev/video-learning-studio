@@ -1,0 +1,17 @@
+node_modules/
+engine/node_modules/
+engine/dist/
+engine/output/
+engine/public/audio/
+engine/public/images/
+engine/src/manifest.json
+engine/src/theme.json
+engine/src/theme.css
+# 作業データ（台本・資料・動画）はリポジトリに入れない
+courses/
+videos/
+usage/
+config/providers.yaml
+config/prices.yaml
+.make-video/
+setup-report.md
