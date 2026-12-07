@@ -7,7 +7,7 @@
 //   init <video_id> --series <id> [--episode N] [--sample]   動画フォルダを作る
 //   audio <video_id>                                  音声と manifest（scenes.yaml から）
 //   script <video_id>                                 台本 script.md を書き出す
-//   render <video_id> [--trial <scene> [<scene>]]     描画
+//   render <video_id> [--trial <scene> [<scene>]] [--draft] [--workers N]   描画（--draft は1秒10コマの下書き）
 //   check <video_id>                                  点検と一覧画像
 //   review outline <series> | script <id> | final <id> レビュー役に見てもらう
 //   approve <video_id> script|final --by <名前> [--accept-review] [--no-review]

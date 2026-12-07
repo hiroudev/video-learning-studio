@@ -19,6 +19,7 @@ const file = await renderVideo({
   projectFile: './src/project.tsx',
   settings: {
     logProgress: false,
+    workers: Number(process.env.MV_WORKERS) || 1,
     outFile: 'render.mp4',
     puppeteer: {executablePath: process.env.CHROME_PATH || undefined},
     projectSettings: {

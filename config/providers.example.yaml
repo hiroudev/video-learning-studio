@@ -26,6 +26,7 @@ tts:
   voice: aida-shigeru       # tools.lock.json の voices のキー
   # engine_dir: C:/tools/AivisSpeech-Engine/Windows-x64   # 既存のエンジンを使うとき
 
+render_workers: auto        # 並列で描く数（auto = CPU 数から最大4。メモリが少ない PC は 1〜2）
 chrome: bundled             # bundled（Puppeteer の Chrome for Testing）または chrome.exe の絶対パス
 # codex_path: "C:\\Program Files\\…\\codex.exe"   # Codex の場所を指定するとき（既定は PATH から codex.exe → codex.cmd の順に探す）
 ffmpeg: auto                # auto（npm の OS 別の ffmpeg）または ffmpeg の絶対パス

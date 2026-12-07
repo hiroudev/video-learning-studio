@@ -64,7 +64,8 @@ policy check <series>
 init <video_id> --series <id> [--episode N] | init <video_id> --sample [layout|example]
 audio <video_id>          scenes.yaml → 音声・manifest.json・script.md
 lint <video_id>           描画前の入力点検（図の文字のはみ出し・数の上限・字幕の行数。render でも自動）
-render <video_id> [--trial <scene> [<scene>]]
+render <video_id> [--trial <scene> [<scene>]] [--draft] [--workers N]
+                          描画。既定で並列（CPU 数から最大4）。--draft は1秒10コマの下書き（out/draft-steps.jpg、公開には使えない）
 check <video_id>          点検と一覧画像（out/sheet.jpg、途中段階は out/sheet-steps.jpg）
 catalog [--theme <名前>]   表現パターン集を作り直す
 review outline <series> | script <id> | final <id>
