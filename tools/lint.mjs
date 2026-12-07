@@ -6,7 +6,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ENGINE, ROOT} from './lib/common.mjs';
 import {loadScenes} from './lib/video.mjs';
-import {DIM, estimateWidth, fitText, rowLayout} from '../engine/src/layout.mjs';
+import {DIAGRAM, DIM, estimateWidth, fitDiagramBox, fitText, rowLayout} from '../engine/src/layout.mjs';
 
 const est = (bold) => (s, size) => estimateWidth(s, size, bold);
 
@@ -63,6 +63,7 @@ export function lintSpec(spec, {patterns = knownPatterns(), subtitle = {size: 40
         fit(sc, `messages ${m.id}`, m.label, {maxW: Math.abs(m.to - m.from) * D.pitch - 48, maxH: 90, size: D.labelSize, minSize: D.labelMin, maxLines: 2});
       }
     }
+    if (sc.pattern === 'diagram') lintDiagram(sc, add, fit);
     // 自動で収める仕組みが未対応の型：はみ出しの目安だけ見る（描画後に目視で確かめる）
     if (sc.pattern === 'compare') {
       for (const [i, r] of (sc.rows ?? []).entries()) {
@@ -77,11 +78,59 @@ export function lintSpec(spec, {patterns = knownPatterns(), subtitle = {size: 40
     }
     // 字幕: 見積もりで3行以上になる文は、図に重なりやすい
     for (const sg of sc.segments ?? []) {
-      const r = fitText(String(sg.subtitle ?? sg.text ?? ''), {maxW: subtitle.maxW, size: subtitle.size, minSize: subtitle.size, maxLines: 2, measure: est(true)});
+      const r = fitText(String(sg.sub ?? sg.text ?? ''), {maxW: subtitle.maxW, size: subtitle.size, minSize: subtitle.size, maxLines: 2, measure: est(true)});
       if (!r.ok) add('warn', sc.id, `字幕 ${sg.id ?? ''}`.trim(), `${r.lines.length} 行になりそうです（2 行まで。文を分けてください）`);
     }
   }
   return out;
+}
+
+const TYPES = new Set(['box', 'text', 'pill', 'arrow', 'line', 'circle', 'frame', 'note']);
+const KEYS = new Set(['g', 't', 'x', 'y', 'w', 'h', 'r', 'pts', 'text', 'sub', 'size', 'sub_size', 'fill', 'stroke', 'color', 'sub_color', 'dash', 'width', 'align', 'bold', 'pad', 'pad_y', 'both']);
+
+/** diagram（自由に組む図）の点検: 要素の種類・色・画面内に収まるか・箱の文字・show のグループ名 */
+function lintDiagram(sc, add, fit) {
+  const els = sc.elements ?? [], S = DIAGRAM.safe, groups = new Set();
+  if (!els.length) add('error', sc.id, 'elements', 'elements がありません');
+  if (els.length > 40) add('warn', sc.id, 'elements', `要素が ${els.length} 個あります。1画面に詰め込みすぎていないか確かめてください`);
+  const top = sc.title ? S.top : 40;
+  els.forEach((e, i) => {
+    const at = `elements[${i}]${e.g ? `(${e.g})` : ''}`;
+    if (e.g) groups.add(e.g);
+    if (!TYPES.has(e.t)) { add('error', sc.id, at, `t「${e.t}」は使えません（${[...TYPES].join(', ')}）`); return; }
+    // { } の中で「,」を含む文字を引用符で囲まないと、YAML がそこで切って別の項目にしてしまう
+    const odd = Object.keys(e).filter((k) => !KEYS.has(k));
+    if (odd.length) add('error', sc.id, at, `知らない項目 ${odd.join(', ')} があります。{ } の中で「,」や「:」を含む文字は "…" で囲んでください`);
+    for (const k of ['fill', 'stroke', 'color', 'sub_color']) {
+      const v = e[k];
+      if (v !== undefined && !(k === 'stroke' && v === 'none') && !DIAGRAM.colors.includes(v)) add('error', sc.id, at, `${k}「${v}」は使えません（トンマナの名前 ${DIAGRAM.colors.join(', ')} から選ぶ）`);
+    }
+    // 位置: 画面外は error、見出し・字幕の帯にかかるものは warn
+    const pts = e.t === 'arrow' || e.t === 'line' ? (e.pts ?? [])
+      : e.t === 'circle' ? [[e.x - e.r, e.y - e.r], [e.x + e.r, e.y + e.r]]
+        : e.t === 'note' ? [[960, e.y ?? 800]]
+          : e.t === 'text' && e.w ? [[e.x, e.y], [e.x + e.w, e.y + (e.size ?? DIAGRAM.text.size) * 1.3]]
+            : e.t === 'pill' ? (() => { const hw = estimateWidth(String(e.text ?? ''), e.size ?? DIAGRAM.pill.size, true) / 2 + DIAGRAM.pill.padX; return [[e.x - hw, e.y], [e.x + hw, e.y]]; })()
+          : e.w && e.h ? [[e.x, e.y], [e.x + e.w, e.y + e.h]] : [[e.x, e.y]];
+    if ((e.t === 'arrow' || e.t === 'line') && pts.length < 2) add('error', sc.id, at, 'pts に2点以上が必要です');
+    if (['box', 'frame'].includes(e.t) && !(e.w > 0 && e.h > 0)) add('error', sc.id, at, 'w と h が必要です');
+    if (pts.some(([x, y]) => !(Number.isFinite(x) && Number.isFinite(y)))) { add('error', sc.id, at, '座標が数値ではありません'); return; }
+    if (pts.some(([x, y]) => x < 0 || x > 1920 || y < 0 || y > 1080)) add('error', sc.id, at, '画面（1920×1080）の外に出ます');
+    else if (pts.some(([x, y]) => y < top || y > S.bottom || x < S.left || x > S.right)) add('warn', sc.id, at, `見出し・字幕の帯にかかります（目安: x ${S.left}〜${S.right}、y ${top}〜${S.bottom}）`);
+    if (e.t === 'box' && (e.text || e.sub)) {
+      const r = fitDiagramBox(e, est);
+      if (!r.ok) {
+        const loose = fitDiagramBox(e, (b) => (x, size) => estimateWidth(x, size, b) * 0.85);
+        add(loose.ok ? 'warn' : 'error', sc.id, at, `箱「${e.text ?? e.sub}」${loose.ok ? 'は見積もりでは収まらない可能性があります' : 'が収まりません'}（${r.reason}）`);
+      } else if (r.midword) add('warn', sc.id, at, `「${e.text ?? ''}${e.sub ? ` / ${e.sub}` : ''}」は語の途中で改行します（見積もり）`);
+    }
+    if (e.t === 'text' && e.w) fit(sc, at, e.text, {maxW: e.w, size: e.size ?? DIAGRAM.text.size, minSize: Math.min(e.size ?? DIAGRAM.text.size, DIAGRAM.text.minSize), maxLines: DIAGRAM.text.maxLines}, !!e.bold);
+    if (e.t === 'text' && !e.w && estimateWidth(String(e.text ?? ''), e.size ?? DIAGRAM.text.size, !!e.bold) + (e.x ?? 0) > 1900) add('warn', sc.id, at, `「${e.text}」は画面の右端を超えそうです（w を書くと折り返します）`);
+    if (e.t === 'note') fit(sc, at, e.text, {maxW: DIAGRAM.note.maxW - 80, size: e.size ?? DIAGRAM.note.size, minSize: Math.min(e.size ?? DIAGRAM.note.size, DIAGRAM.note.minSize), maxLines: 2}, true);
+  });
+  for (const sg of sc.segments ?? []) for (const id of sg.show ?? []) {
+    if (!groups.has(id)) add('error', sc.id, `show ${sg.id ?? ''}`.trim(), `「${id}」という g の要素がありません`);
+  }
 }
 
 export function main([id], opt = {}) {

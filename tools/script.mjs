@@ -29,6 +29,7 @@ export function renderScript(spec, manifest) {
       const t = timeOf.has(sg.id) ? `[${mmss(timeOf.get(sg.id))}] ` : '';
       const src = sg.sources?.length ? ` 〔出典 ${sg.sources.join(', ')}〕` : '';
       out.push(`  - ${t}${sg.id ?? '(ID未付与)'}: ${sg.text}${src}`);
+      if (sg.sub) out.push(`    - 字幕: ${sg.sub}`);
       if (sg.narration) out.push(`    - 読み: ${sg.narration}`);
     }
     out.push('');

@@ -36,6 +36,7 @@ node tools/mv.mjs doctor --full     # 架空サンプルで 音声 → 試作 �
 | --- | --- | --- | --- | --- |
 | `samples/demo/` | **動作確認**。道具一式が動くかを確かめる（内容は最小限） | `node tools/mv.mjs doctor --full` が自動で使う | `videos/doctor-sample/out/`（約21秒の動画と公開用バンドル） | 約1分 |
 | `samples/catalog/` | **表現パターンの見本**。型を選ぶときに見る（31パターン） | `node tools/mv.mjs catalog [--theme calm\|night]` | `videos/pattern-catalog/out/pattern-catalog.mp4`（約5分20秒） | 2〜3分 |
+| `samples/example/` | **台本の書き方の見本**。型に当てはめず、話と画面から作った1本（架空。diagram を含む）。台本の下書きと各シーンの画面の理由は `.claude/skills/make-video/reference/example-episode.md` | `node tools/mv.mjs init example --sample example` → `audio` → `render` → `check`（いずれも `example`） | `videos/example/out/example.mp4`（約3分） | 2分ほど |
 | `samples/layout/` | **図の文字の収まりの確認**。長い日本語・英数字・明示改行・箱の数の違い | `node tools/mv.mjs init layout-check --sample layout` → `audio` → `render` → `check`（いずれも `layout-check`） | `videos/layout-check/out/sheet-steps.jpg` ほか | 1分ほど |
 
 動画ファイルはどれもリポジトリに入れていません（台本と架空の画像だけ）。
@@ -51,7 +52,7 @@ node tools/mv.mjs doctor --full     # 架空サンプルで 音声 → 試作 �
 | `themes/` | 見た目（standard / calm / night） |
 | `config/*.example.yaml` | PC ごとの設定と単価表の例（setup が `*.yaml` にコピー） |
 | `tools.lock.json` | 道具の版・取得元・ハッシュ |
-| `samples/` | 見本（demo / catalog / layout。上の表） |
+| `samples/` | 見本（demo / catalog / example / layout。上の表） |
 | `tests/` | 道具のテスト（`npm test`） |
 | `courses/` `videos/` `usage/` | 作業データ（リポジトリには入れない） |
 
@@ -60,7 +61,7 @@ node tools/mv.mjs doctor --full     # 架空サンプルで 音声 → 試作 �
 ```
 setup / doctor [--network|--full]
 policy check <series>
-init <video_id> --series <id> [--episode N] | init <video_id> --sample [layout]
+init <video_id> --series <id> [--episode N] | init <video_id> --sample [layout|example]
 audio <video_id>          scenes.yaml → 音声・manifest.json・script.md
 lint <video_id>           描画前の入力点検（図の文字のはみ出し・数の上限・字幕の行数。render でも自動）
 render <video_id> [--trial <scene> [<scene>]]

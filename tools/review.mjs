@@ -5,7 +5,7 @@
 // 失敗・タイムアウト・kind: none は「未レビュー」と記録し、「指摘なし」とは区別する。
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, courseDir, jstIso, jstStamp, providers, sha256, writeJson} from './lib/common.mjs';
+import {ROOT, courseDir, jstIso, jstStamp, providers, sha256, videoDir, writeJson} from './lib/common.mjs';
 import {codexExec} from './lib/codex.mjs';
 import {assertAllowed} from './lib/policy.mjs';
 import {currentInputs, loadMeta, loadState, paths, saveState, status} from './lib/video.mjs';
@@ -19,7 +19,7 @@ const COMMON = `あなたは社内研修動画のレビュアーです。日本�
 
 const VIEW = {
   outline: `骨子を見てください。観点: 対象者と前提知識に対して順番と粒度が合っているか、到達行動に届くか、回どうしの抜け・重複、1本の長さと全体の上限に収まるか、資料の範囲を超えた主張がないか。`,
-  script: `台本を見てください。観点: (1) 事実の誤りの疑い（出典番号 S1… と要点を照らす。出典の無い断定は指摘）、(2) わかりにくい所（用語の説明不足、1文が長い、話の飛躍）、(3) 画面（型と表示内容）と話が対応しているか、(4) 字幕として読みやすいか（1文60字以内が目安）、(5) 従来のやり方を下げる言い方。`,
+  script: `台本を見てください。観点: (1) 事実の誤りの疑い（出典番号 S1… と要点を照らす。出典の無い断定は指摘）、(2) わかりにくい所（用語の説明不足、1文が長い、話の飛躍）、(3) 画面（型と表示内容）と話が対応しているか、(4) 字幕として読みやすいか（1文60字以内が目安）、(5) 従来のやり方を下げる言い方、(6) 画面が話の中身を見せているか（型の空欄を埋めただけで、どの話にも当てはまる一般論の図になっていないか。仕組み・因果のシーンは、字幕を消して図だけで何が起きたか追えるか。episode.md があれば、ねらいと画面の設計が scenes に反映されているか）。`,
   final: `完成動画の一覧画像（各シーンの完成状態、左上から右へシーン順）と点検結果を見てください。観点: 文字の詰まり・はみ出し、強調や装飾の多さ、左の色線つきカードや意味のない丸いラベルのような「AI っぽい」装飾、読みにくい配色、画面どうしの一貫性。`,
 };
 
@@ -45,6 +45,9 @@ export async function main([target, id]) {
     if (target === 'script' && st.audio !== 'done') throw new Error('script.md が今の台本から作られていません。先に audio を実行してください');
     if (target === 'final' && st.check !== 'done') throw new Error('sheet.jpg が今の動画から作られていません。先に render と check を実行してください');
     files = [['script.md', p.script]];
+    // 台本の下書き（ねらい・画面の設計）があれば一緒に見せる
+    const ep = join(videoDir(id), 'episode.md');
+    if (target === 'script' && existsSync(ep)) files.push(['episode.md（台本の下書き）', ep]);
     if (target === 'final') { files.push(['check.md', p.check]); images = [p.sheet]; }
   } else throw new Error('review outline <series> | script <video> | final <video>');
   for (const [n, f] of files) if (!existsSync(f)) throw new Error(`${n} がありません（${f}）`);

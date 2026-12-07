@@ -1,0 +1,11 @@
+# 公開用バンドル（publish.json）の元。内容はすべて架空（スキルの書き方の見本）。
+project: {id: example, title: 書き方の見本}
+series: null
+title: 同時に引くと残高がずれる
+subtitle: 更新の消失と、その防ぎ方
+audience: Spring で業務アプリを作り始めた開発者
+summary: 2つの処理が同じ残高を読み書きすると、片方の更新が消えることがあります。なぜ起きるかを時間の順番で追い、DBの1文で引く方法と、版の番号で気づく方法を紹介します。
+authors:
+  - {name: 書き方の見本, role: 制作}
+notices: [口座・金額・会社はすべて架空です]
+sources: []

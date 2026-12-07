@@ -5,7 +5,7 @@ description: 学習資料から社内向けの解説動画（日本語ナレー�
 
 # /make-video 学習動画をつくる
 
-資料 → 骨子 → 台本 → 音声 → 描画 → 点検 → 公開用バンドル、の順に進める。道具は `node tools/mv.mjs <コマンド>`（作業フォルダ = このリポジトリの直下で実行）。
+資料 → 骨子 → 台本の下書き（話と画面）→ 台本（scenes.yaml）→ 音声 → 描画 → 点検 → 公開用バンドル、の順に進める。道具は `node tools/mv.mjs <コマンド>`（作業フォルダ = このリポジトリの直下で実行）。
 
 ## このスキルの前提（利用者にも伝える）
 
@@ -27,13 +27,14 @@ description: 学習資料から社内向けの解説動画（日本語ナレー�
 | 2 | questions-a | 質問A（骨子のため） | — | 利用者が答える |
 | 3 | outline | `series.md` に構成案を2つ（本数の違う案）→ `review outline` | review | 利用者が案を選ぶ（質問Bと同じ画面） |
 | 4 | questions-b | 質問B（見せ方） | — | |
-| 5 | trial | シリーズの初回だけ、第1回の最初の1〜2シーンを作り `render --trial` → 作成者が `out/trial-steps.jpg` と音声を確かめる | init, audio, render | 利用者が見て聞く（見た目・声・読み） |
-| 6 | images | 画像を使うシーンがあるときだけ。`scenes.yaml` の下書きから必要な画像を決め、`images request` → 人が採否 → `images approve` | images | 利用者が候補を選ぶ |
-| 7 | script | `scenes.yaml` を仕上げる → `audio`（script.md もできる。未承認の画像を参照していると止まる）→ `review script` | audio, review | 利用者が script.md を確認 → `approve script` |
-| 8 | render | `lint` → `render`（lint は自動でも走る） | lint, render | ✗ があれば直す |
-| 9 | check | `check` → 作成者が sheet-steps.jpg と音声を確かめる → `review final`（シリーズの1本目） | check, review | 利用者が音声付きで通して見る → `approve final` |
-| 10 | publish | `publish` | publish | 検証で外れたら止まる |
-| 11 | report | `usage report <series>` | usage | |
+| 5 | episode | 回ごとに台本の下書き `videos/<id>/episode.md` を書く（下の「台本の下書き」。型はまだ選ばない）→ 自分で見直す | init | シリーズの1本目は利用者に見せて、話の流れと画面の考え方に同意をもらう |
+| 6 | trial | シリーズの初回だけ、第1回の最初の1〜2シーンを作り `render --trial` → 作成者が `out/trial-steps.jpg` と音声を確かめる | audio, render | 利用者が見て聞く（見た目・声・読み） |
+| 7 | images | 画像を使うシーンがあるときだけ。episode.md の画面から必要な画像を決め、`images request` → 人が採否 → `images approve` | images | 利用者が候補を選ぶ |
+| 8 | script | episode.md を `scenes.yaml` に写す → `audio`（script.md もできる。未承認の画像を参照していると止まる）→ `review script` | audio, review | 利用者が script.md を確認 → `approve script` |
+| 9 | render | `lint` → `render`（lint は自動でも走る） | lint, render | ✗ があれば直す |
+| 10 | check | `check` → 作成者が sheet-steps.jpg と音声を確かめる → `review final`（シリーズの1本目） | check, review | 利用者が音声付きで通して見る → `approve final` |
+| 11 | publish | `publish` | publish | 検証で外れたら止まる |
+| 12 | report | `usage report <series>` | usage | |
 
 - 承認のあとで画像を足す・差し替えるときは、audio → review script → approve script からやり直す（画像も台本の指紋に入るため）。
 - 状態は `node tools/mv.mjs status <video>` で見る。台本（scenes.yaml・reading.csv）を直すと、音声・描画・点検・承認は自動で「古い」扱いになり、`publish` は通らない。やり直しは audio から。
@@ -49,35 +50,58 @@ description: 学習資料から社内向けの解説動画（日本語ナレー�
 
 ## 骨子（series.md）
 
-`templates/series.md` の形。各回: 題・できるようになること・長さ・主な型・主な出典。1本の字数の目安は約330字/分（8分なら約2,600字）。全体が `max_total_minutes` を超える案は出さない。資料の範囲外（`scope: sources_only` のとき）の主張は入れない。
+`templates/series.md` の形。各回: 題・できるようになること・長さ・通して使う具体例（1行）・主な出典。型はここでは決めない（回ごとの episode.md で決める）。1本の字数の目安は約330字/分（8分なら約2,600字）。全体が `max_total_minutes` を超える案は出さない。資料の範囲外（`scope: sources_only` のとき）の主張は入れない。
+
+## 台本の下書き（episode.md）— 型を選ぶ前に必ず書く
+
+動画の質は、型を選ぶ前に決まる。型から考えると「型の空欄を埋めただけ」の、どの話にも当てはまる画面になる。
+**先に話と画面を決め、型は最後に、その画面を写す道具として選ぶ。**
+
+- `init` でできる `videos/<id>/episode.md`（ひな形 `templates/episode.md`）に書く。**書き方の見本 `reference/example-episode.md` を最初に必ず読む**（よくない台本との違いと、各シーンでその画面にした理由が書いてある）。
+- 書く順番:
+  1. **回の設計**: 一番伝えたいこと（1文）、見終わったらできること、**通して使う具体例**（登場するもの・具体的な数字。回の最初から最後まで同じ例を使う）、前後の回とのつながり、よくある誤解。
+  2. **シーンごとのねらい**（1文）: このシーンを見たあと、学習者が分かっている・できること。ねらいが書けないシーンは消すか、前後とまとめる。
+  3. **画面**: 型の名前を使わずに、文が進むと画面がどう育つか・終わったときに何が見えているかを書く。登場するもの（人・処理・スレッド）、共有する対象（データ・残高）、処理の順番、各時点の状態（数字）、矢印の向き、強調する1か所。
+  4. **読み上げ**: 1文ずつ。前のシーンからのつなぎで始め、次への問いかけやつなぎで終える（「では、なぜ〜でしょうか」「そこで使うのが〜です」）。
+  5. **型**: 画面を一番そのまま写せる型と、選んだ理由を1行。型に合わせて画面のほうを削らない。合う型が無ければ `diagram`（自由に組む図）で組み、理由を書く。
+- 書いたら、次を自分で確かめてから scenes.yaml に進む:
+  - [ ] 字幕を消して画面だけを見ても、何が起きて、なぜそうなるかが追えるか（特に仕組み・因果のシーン）。
+  - [ ] どの話にも使える一般論の並び（「入力 → 処理 → 出力」「リクエスト → サービス → DB」など）だけのシーンが無いか。あれば、具体例の数字や状態を画面に入れる。
+  - [ ] 具体例の数字が、シーンをまたいで同じか。
+  - [ ] 新しい言葉は、具体例を見せたあとに出しているか。
+  - [ ] diagram を使ったシーンで「既存の型では描けないもの」が言えるか。言えなければ既存の型にする。
+- シリーズの1本目は、episode.md を利用者に見せて、話の流れと画面の考え方に同意をもらってから scenes.yaml に進む（2本目以降は同じ考え方で進め、review script で見てもらう）。
 
 ## 台本（scenes.yaml）
 
-- `node tools/mv.mjs init <video_id> --series <series> --episode <N>` で `videos/<video_id>/` に scenes.yaml と meta.yaml のひな形ができる。video_id は `<series>-01` のような英小文字・数字・ハイフン。
-- 書き方はひな形の先頭コメントと `reference/patterns.md`（型の一覧）、`reference/catalog.yaml`（全型の書き方の例）に従う。
-- 1文は字幕で読める長さ（60字以内が目安）。数字・英字の読みは `narration` か `reading.csv`（表記,読み）。読み上げ点検は script.md の「読み」で行う。
-- すべての主張に出典番号（`sources: [S1]`）。出典の無い断定はしない。
+- `node tools/mv.mjs init <video_id> --series <series> --episode <N>` で `videos/<video_id>/` に episode.md・scenes.yaml・meta.yaml のひな形ができる。video_id は `<series>-01` のような英小文字・数字・ハイフン。
+- episode.md のシーンを、そのまま scenes.yaml のシーンにする。各シーンの直前に `# ねらい: …` のコメントで episode.md のねらいを写す。
+- 書き方は `reference/patterns.md`（型を使う場面・使わない場面と項目）、`reference/catalog.yaml`（各型の書き方の例）、`samples/example/scenes.yaml`（diagram を含む見本）に従う。
+- 1文は字幕で読める長さ（60字以内が目安）。読み上げは長いままにして字幕だけ短くしたい文は、segment に `sub:`（字幕の文）を書く（要約で意味を変えない）。数字・英字の読みは `narration` か `reading.csv`（表記,読み）。読み上げ点検は script.md の「読み」で行う。
+- `{ }` の中に「,」や「:」を含む文字を書くときは `"…"` で囲む（囲まないと YAML がそこで切る。`3,000円` など）。
+- すべての主張に出典番号（`sources: [S1]`）。出典の無い断定はしない。具体例が架空なら、画面か `notice` に「架空の例です」と出す。
 - 従来の教材ややり方を下げる言い方（「古い」「遅れている」）をしない。
 - シーン ID・segment ID は作り直しても変えない。足すときは `s3b`、`s4-2b`。消した ID は使い回さない（学習者の指摘や中国語訳はこの ID で場所を指す）。
 - 章は、章の始まりのシーンに `chapter: 章名` を書く。
 - meta.yaml（publish.json の元）: タイトル、副題、対象者、概要（200字以内）、作成者名（authors。本人が表示に同意した名前）、注記、出典。
 
-## 図を選ぶ前に整理すること
+### diagram（自由に組む図）の書き方
 
-型から考えない。シーンごとに、まず次の4つを1〜2行ずつ書き出してから型を選ぶ（scenes.yaml のシーンの直前にコメントで残す）。
+型に無い図（各時点の状態を並べる、2本が1つに合流する、同じ形で前後を比べる など）は diagram で組む。見本は `samples/example/scenes.yaml` の s2・s4・s7。
 
-1. **伝えたい因果・判断**: 学習者に分かってほしいのは「何が起きて、なぜそうなるか」「どちらを選ぶか」のどれか。
-2. **登場するもの**: 登場者（人・処理・スレッド）、共有する対象（データ・残高・設定）、処理の順番、各時点の状態。
-3. **合う図**: 1 と 2 を一番そのまま写せる図はどれか。目安:
-   - 一本道の手順・仕組みの組み立て → build
-   - 登場者どうしのやり取り・時間の順番（誰が先に読んだか、どちらが上書きしたか） → flow
-   - 2つの状態・やり方の対照 → compare
-   - 一緒に解く例題 → worked
-   - 全体の中の現在地 → map
-   目安なので、合わなければ型を無理に使わない。既存の型で表せないときは、型を分けて2シーンにする・表（doc）にする・新しい型が必要だと利用者に伝える、のどれかにする。
-4. **図だけで追えるか**: 字幕を消して図だけを見ても、何が起きたか・なぜその結果になるかが追えるか。追えなければ、順番（flow）や状態の並び（compare）が足りていない。
+- 画面は 1920×1080。見出しの下〜字幕の上（y 170〜880、x 40〜1880）に置く。
+- `elements` に要素を並べる。`g`（表示グループ）を付けた要素は、その名前を `show` に書いた文の頭で出る。`g` の無い要素は最初から出る。
+  - `box`: x, y, w, h（左上と大きさ）、text、sub（小さい補足）、fill / stroke（`none` で線なし）/ color、dash、align: left。文字は箱に収め、収まらなければ描画が止まる。text と sub の両方を入れるなら h は 120 以上。
+  - `text`: x, y, text（w を書くとその幅で折り返す）、size、color、bold、align。
+  - `pill`: x, y（中心）、text。`circle`: x, y, r, text。
+  - `arrow` / `line`: pts（点の列）、dash（点線）、both（両向き）、color、width。
+  - `frame`: x, y, w, h。強調の囲み。同じグループの他の要素が出たあとに線を引く。
+  - `note`: text、y。中央の一言（キーメッセージ）。
+- 色はトンマナの名前だけ（ink, sub, line, accent, soft, panel, bg, onAccent）。色コードは書かない。強調（accent・soft・frame）は1シーン1か所。
+- 意味をそろえる: 同じ回の中で、矢印の点線/実線や列の並び（誰が左か）を変えない。前後を比べるときは同じ座標で組む。
+- `lint` が、画面外・字幕の帯へのかかり・箱の文字・未知の色や項目・show の名前違いを見る。要素どうしの重なりは見ないので、描画後に sheet-steps.jpg で確かめる。
 
-例: 2つの処理が同じ残高を読み、それぞれ書き込んで更新が消える話は、一本道の build ではなく flow（A の読み取り → B の読み取り → A の書き込み → B の書き込み を上から順に）にする。
+## 図の文字
 
 図の文字は短く（箱の中は2行まで、1行は全角8字程度が目安）。長いときは言い換えるか、箱の数を減らす。build の囲み（mark）の下に言葉を出すときは `mark_label` に書く（書かなければ囲みだけ）。
 

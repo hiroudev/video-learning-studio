@@ -130,3 +130,42 @@ export function fitBoxes(labels, {w, h, hMax, pad, size, minSize, maxLines, meas
   const need = Math.max(0, ...fits.filter((r) => r.ok).map((r) => r.height));
   return {fits, h: Math.max(h, Math.ceil(need + pad * 2)), problems: fits.map((r, i) => (r.ok ? null : {i, reason: r.reason})).filter(Boolean)};
 }
+
+// ---------------------------------------------------------------- diagram（自由に組む図）の寸法と収め方
+// 描画（scenes5.tsx）と点検（tools/lint.mjs）で同じ決まりを使う
+export const DIAGRAM = {
+  colors: ['ink', 'sub', 'line', 'accent', 'soft', 'panel', 'bg', 'onAccent'],
+  box: {pad: 20, padY: 14, size: 34, minSize: 28, maxLines: 3, subSize: 26, subMin: 22, subLines: 2, gap: 8},
+  text: {size: 32, minSize: 26, maxLines: 3},
+  pill: {size: 30, padX: 24, padY: 10},
+  note: {size: 40, minSize: 30, maxW: 1500},
+  safe: {top: 170, bottom: 880, left: 40, right: 1880}, // 見出しの下〜字幕の上
+};
+
+/**
+ * diagram の box の文字（text と sub）を箱に収める。measure(bold) は (s, size) => 幅 を返す関数を作る関数。
+ * 戻り値: {ok, main, sub, height, reason, midword, shrunk}
+ */
+export function fitDiagramBox(e, measure) {
+  const D = DIAGRAM.box, pad = e.pad ?? D.pad;
+  const maxW = e.w - pad * 2, maxH = e.h - (e.pad_y ?? D.padY) * 2;
+  const size = e.size ?? D.size, minSize = Math.min(size, D.minSize);
+  const subSize = e.sub_size ?? D.subSize, subMin = Math.min(subSize, D.subMin);
+  const fitSub = (room) => fitText(String(e.sub), {maxW, maxH: room, size: subSize, minSize: subMin, maxLines: D.subLines, measure: measure(false)});
+  if (!e.text) {
+    const sub = e.sub ? fitSub(maxH) : null;
+    if (sub && !sub.ok) return {ok: false, reason: `sub: ${sub.reason}`, sub};
+    return {ok: true, main: null, sub, height: sub?.height ?? 0, midword: !!sub?.midword, shrunk: !!sub?.shrunk};
+  }
+  // 本文を大きい順に試し、残りの高さに補足（sub）が入る最初の大きさを使う
+  let fail = null;
+  for (let fs = size; fs >= minSize; fs -= 2) {
+    const main = fitText(String(e.text), {maxW, maxH, size: fs, minSize: fs, maxLines: D.maxLines, measure: measure(e.bold !== false)});
+    if (!main.ok) { fail ??= {reason: main.reason, main}; continue; }
+    if (!e.sub) return {ok: true, main: {...main, shrunk: fs < size}, sub: null, height: main.height, midword: main.midword, shrunk: fs < size};
+    const sub = fitSub(maxH - main.height - D.gap);
+    if (!sub.ok) { fail = {reason: `sub: ${sub.reason}`, main, sub}; continue; }
+    return {ok: true, main, sub, height: main.height + D.gap + sub.height, midword: !!(main.midword || sub.midword), shrunk: fs < size || sub.shrunk};
+  }
+  return {ok: false, ...(fail ?? {reason: '収まりません'})};
+}

@@ -3,7 +3,7 @@
 # - segment の id は空でよい（audio が自動で振って書き戻す）。一度使った ID は別の文に使わない。
 # - text は字幕と transcript（読み置換の前の文）。読みを変えたい文だけ narration を書く。共通の読みは reading.csv（表記,読み）。
 # - sources に出典番号（sources.md の S1 など）を書く。出典の無い断定はレビューで指摘される。
-# - pattern は reference/patterns.md の型から選ぶ。画面に出す要素は show で文の頭に出す。
+# - 先に episode.md（台本の下書き）で話と画面を決め、各シーンの直前に「# ねらい: …」を写す。pattern は reference/patterns.md から、その画面を一番そのまま写せる型を選ぶ（無ければ diagram）。画面に出す要素は show で文の頭に出す。
 video:
   id: VIDEO_ID
   title: シリーズ名 第N回 回のテーマ

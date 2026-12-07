@@ -46,6 +46,8 @@ async function initVideo([id]) {
     writeFileSync(join(dir, f), doc.toString({lineWidth: 0}));
   }
   if (opt.sample && existsSync(join(tpl, 'reading.csv'))) cpSync(join(tpl, 'reading.csv'), join(dir, 'reading.csv'));
+  // 台本の下書き（話と画面を先に決める）。見本のときは作らない
+  if (!opt.sample) writeFileSync(join(dir, 'episode.md'), readFileSync(join(tpl, 'episode.md'), 'utf8').replace('VIDEO_ID', id));
   console.log(`作成: ${dir}`);
 }
 

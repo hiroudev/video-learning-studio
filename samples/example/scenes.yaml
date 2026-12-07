@@ -1,0 +1,241 @@
+# 書き方の見本（reference/example-episode.md の台本を scenes.yaml にしたもの）。内容はすべて架空。
+# 作り直し: node tools/mv.mjs init example --sample example → audio → render
+video:
+  id: example
+  title: 書き方の見本 同時に引くと残高がずれる
+  fps: 30
+  width: 1920
+  height: 1080
+  language: ja-JP
+theme: standard
+voice:
+  engine: aivisspeech
+  speaker: 1310138976
+  speed: 1.05
+  pause_after_ms: 300
+timing:
+  scene_lead_ms: 400
+  scene_tail_ms: 800
+scenes:
+  # ねらい: 「自分のアプリでも起きるかも」と思わせる。答えを先に見せて、理由を知りたくさせる
+  - id: s1
+    pattern: question
+    chapter: はじめに
+    question: 1万円から3千円と2千円を同時に引くと？
+    answer: 8,000円になることがあります
+    segments:
+      - id: s1-1
+        text: 残高が1万円の口座から、3,000円の送金と、2,000円の自動引き落としが、ほぼ同時に起きたとします。
+        show: [question]
+      - id: s1-2
+        text: 残りは5,000円のはずです。
+      - id: s1-3
+        text: ところが、8,000円になることがあります。
+        show: [answer]
+      - id: s1-4
+        text: 今回は、なぜこうなるのかと、どう防ぐかを見ていきます。
+
+  # ねらい: 誰がいつ何を読んで書いたかを、字幕なしでも追えるようにする。各時点の残高が要るので flow ではなく diagram
+  - id: s2
+    pattern: diagram
+    chapter: 何が起きたか
+    title: 2つの処理が、同じ残高を読む
+    elements:
+      - {t: box, x: 100, y: 180, w: 480, h: 76, text: "処理A　送金 −3,000円", fill: ink, color: onAccent, stroke: none}
+      - {t: box, x: 760, y: 180, w: 400, h: 76, text: DBの残高, fill: bg, color: sub, stroke: none}
+      - {t: box, x: 1340, y: 180, w: 480, h: 76, text: "処理B　引き落とし −2,000円", fill: ink, color: onAccent, stroke: none}
+      - {t: arrow, pts: [[60, 300], [60, 700]], color: sub, width: 2}
+      - {t: text, x: 40, y: 716, text: 時間, size: 26, color: sub}
+      - {g: t1, t: box, x: 100, y: 290, w: 480, h: 86, text: "読む: 10,000円"}
+      - {g: t1, t: arrow, pts: [[756, 333], [586, 333]], dash: true}
+      - {g: t1, t: box, x: 760, y: 290, w: 400, h: 86, text: "10,000円"}
+      - {g: t2, t: box, x: 1340, y: 400, w: 480, h: 86, text: "読む: 10,000円"}
+      - {g: t2, t: arrow, pts: [[1164, 443], [1334, 443]], dash: true}
+      - {g: t2, t: box, x: 760, y: 400, w: 400, h: 86, text: "10,000円"}
+      - {g: t3, t: box, x: 100, y: 510, w: 480, h: 86, text: "書く: 7,000円"}
+      - {g: t3, t: arrow, pts: [[586, 553], [756, 553]]}
+      - {g: t3, t: box, x: 760, y: 510, w: 400, h: 86, text: "7,000円"}
+      - {g: t4, t: box, x: 1340, y: 620, w: 480, h: 86, text: "書く: 8,000円"}
+      - {g: t4, t: arrow, pts: [[1334, 663], [1164, 663]]}
+      - {g: t4, t: box, x: 760, y: 620, w: 400, h: 86, text: "8,000円", fill: soft, stroke: accent}
+      - {g: lost, t: line, pts: [[820, 553], [1100, 553]], color: accent, width: 5}
+      - {g: lost, t: note, y: 800, text: "Aの3,000円の引き落としが消えた"}
+    segments:
+      - id: s2-1
+        text: 順番を、上から時間の流れで追います。
+      - id: s2-2
+        text: まず送金の処理Aが、残高を読みます。1万円です。
+        show: [t1]
+      - id: s2-3
+        text: その直後に、引き落としの処理Bも、残高を読みます。こちらも1万円です。
+        show: [t2]
+      - id: s2-4
+        text: Aは、1万円から3,000円を引いて、7,000円を書き込みます。
+        show: [t3]
+      - id: s2-5
+        text: 続いてBが、自分が読んだ1万円から2,000円を引いて、8,000円を書き込みます。
+        show: [t4]
+      - id: s2-6
+        text: Bは、Aが書いた7,000円を知りません。こうして、Aの引き落としが消えてしまいました。
+        show: [lost]
+
+  # ねらい: 具体例を見たあとで名前を渡す（例 → 名前 → 1文の定義）
+  - id: s3
+    pattern: term
+    word: 更新の消失
+    reading: lost update
+    definition: 同じ値を読んだ2つの処理が書き戻し、先の更新が消えること
+    segments:
+      - id: s3-1
+        text: この事故には名前があります。更新の消失、英語ではロストアップデートです。
+        narration: この事故には名前があります。こうしんのしょうしつ、英語ではロストアップデートです。
+        show: [word]
+      - id: s3-2
+        text: 同じ値を読んだ2つの処理がそれぞれ書き戻し、先の更新が消えることです。
+        show: [def]
+
+  # ねらい: 「処理は1つなのに、なぜ同時に動くのか」という疑問に答える。依頼→スレッド→処理→行の合流を見せる
+  - id: s4
+    pattern: diagram
+    chapter: なぜ起きるか
+    title: 処理は1つ、通り道は2本
+    elements:
+      - {g: req, t: box, x: 120, y: 240, w: 380, h: 120, text: 太郎の送金, sub: "3,000円"}
+      - {g: req, t: box, x: 120, y: 520, w: 380, h: 120, text: 自動引き落とし, sub: "2,000円"}
+      - {g: th, t: arrow, pts: [[506, 300], [594, 300]]}
+      - {g: th, t: arrow, pts: [[506, 580], [594, 580]]}
+      - {g: th, t: box, x: 600, y: 250, w: 260, h: 100, text: スレッド1, fill: soft, stroke: none}
+      - {g: th, t: box, x: 600, y: 530, w: 260, h: 100, text: スレッド2, fill: soft, stroke: none}
+      - {g: svc, t: arrow, pts: [[866, 300], [994, 400]]}
+      - {g: svc, t: arrow, pts: [[866, 580], [994, 480]]}
+      - {g: svc, t: box, x: 1000, y: 350, w: 400, h: 180, text: 残高の処理, sub: BalanceService（1つだけ）}
+      - {g: row, t: arrow, pts: [[1406, 440], [1494, 440]], both: true}
+      - {g: row, t: box, x: 1500, y: 380, w: 320, h: 120, text: 口座 A-001, sub: "残高 10,000円"}
+      - {g: key, t: frame, x: 984, y: 334, w: 432, h: 212}
+      - {g: key, t: note, y: 780, text: 同じ処理を、2本のスレッドが同時に通る}
+    segments:
+      - id: s4-1
+        text: では、なぜ2つの処理が同時に動くのでしょうか。
+      - id: s4-2
+        text: 送金と引き落としは、別々の依頼としてアプリに届きます。
+        show: [req]
+      - id: s4-3
+        text: Spring は、依頼ごとに別のスレッドを割り当てて、同時に処理します。
+        narration: スプリングは、依頼ごとに別のスレッドを割り当てて、同時に処理します。
+        show: [th]
+      - id: s4-4
+        text: ところが、残高を扱う処理は、アプリの中に1つしかありません。
+        show: [svc]
+      - id: s4-5
+        text: 2本のスレッドが同じ処理を通って、同じ口座の行を読み書きします。
+        show: [row]
+      - id: s4-6
+        text: 処理は1つでも、通り道は2本。ここが、さきほどの事故の入り口です。
+        show: [key]
+
+  # ねらい: 図で見た「読む」と「書く」が、実際のコードのどこかを指させるようにする
+  - id: s5
+    pattern: code
+    title: 読んでから書くまでの隙
+    lines:
+      - "@Transactional"
+      - "public void withdraw(String id, long amount) {"
+      - "  Account a = repo.findById(id).orElseThrow();"
+      - "  long next = a.getBalance() - amount;"
+      - "  a.setBalance(next);"
+      - "  repo.save(a);"
+      - "}"
+    focus: 2
+    segments:
+      - id: s5-1
+        text: 実際のコードで見てみます。よくある、残高を引く処理です。
+      - id: s5-2
+        text: 3行目で、口座を読み込みます。図の「読む」にあたります。
+        show: [focus]
+      - id: s5-3
+        text: そして、引き算をした結果を、6行目で保存します。
+      - id: s5-4
+        text: このあいだに、別のスレッドが同じ口座を読むと、さきほどの順番が起こります。
+
+  # ねらい: 1つめの防ぎ方を、今のやり方と同じ物差しで比べる。差は「割り込む隙」の行
+  - id: s6
+    pattern: compare
+    chapter: 防ぎ方
+    title: 引き算をDBに任せる
+    left: 読んでから書く
+    right: 1文で引く
+    rows:
+      - [手順, 読む→計算→書く, DBが引き算する]
+      - [割り込む隙, 読むと書くの間にある, ない]
+      - [残高不足, 読んだ値で判定, 同じ文の条件に書く]
+    focus: 1
+    segments:
+      - id: s6-1
+        text: 1つめの防ぎ方は、読んでから書くのをやめることです。
+        show: [rows]
+      - id: s6-2
+        text: 残高から直接引く1つの更新文にすると、DBが引き算をまとめて行います。
+      - id: s6-3
+        text: 読むと書くのあいだに、割り込む隙がなくなります。
+        show: [focus]
+      - id: s6-4
+        text: 残高が足りるかどうかも、同じ文の条件に書けます。
+
+  # ねらい: 2つめの防ぎ方。s2 と同じ図の形で並べ、どこが変わったか（失敗して読み直す）を見せる
+  - id: s7
+    pattern: diagram
+    title: 版の番号で、上書きに気づく
+    elements:
+      - {t: box, x: 100, y: 180, w: 480, h: 76, text: "処理A　送金 −3,000円", fill: ink, color: onAccent, stroke: none}
+      - {t: box, x: 760, y: 180, w: 400, h: 76, text: DBの残高と版, fill: bg, color: sub, stroke: none}
+      - {t: box, x: 1340, y: 180, w: 480, h: 76, text: "処理B　引き落とし −2,000円", fill: ink, color: onAccent, stroke: none}
+      - {g: t1, t: box, x: 100, y: 280, w: 480, h: 80, text: 読む（版1）}
+      - {g: t1, t: arrow, pts: [[756, 320], [586, 320]], dash: true}
+      - {g: t1, t: box, x: 760, y: 280, w: 400, h: 80, text: "10,000円・版1"}
+      - {g: t1, t: box, x: 1340, y: 380, w: 480, h: 80, text: 読む（版1）}
+      - {g: t1, t: arrow, pts: [[1164, 420], [1334, 420]], dash: true}
+      - {g: t1, t: box, x: 760, y: 380, w: 400, h: 80, text: "10,000円・版1"}
+      - {g: t3, t: box, x: 100, y: 480, w: 480, h: 80, text: "版1なら 7,000円を書く"}
+      - {g: t3, t: arrow, pts: [[586, 520], [756, 520]]}
+      - {g: t3, t: box, x: 760, y: 480, w: 400, h: 80, text: "7,000円・版2"}
+      - {g: t4, t: box, x: 1340, y: 580, w: 480, h: 80, text: "版1なら 8,000円を書く"}
+      - {g: t4, t: arrow, pts: [[1334, 620], [1164, 620]]}
+      - {g: t4, t: box, x: 760, y: 580, w: 400, h: 80, text: 失敗（版はもう2）, fill: soft, stroke: accent}
+      - {g: t5, t: box, x: 1340, y: 680, w: 480, h: 80, text: "読み直して 5,000円を書く"}
+      - {g: t5, t: arrow, pts: [[1334, 720], [1164, 720]]}
+      - {g: t5, t: box, x: 760, y: 680, w: 400, h: 80, text: "5,000円・版3"}
+    segments:
+      - id: s7-1
+        text: 読んでから書く形を残したいときは、版の番号を使います。
+      - id: s7-2
+        text: AもBも、版1の残高、1万円を読みます。
+        show: [t1]
+      - id: s7-3
+        text: Aは「版が1のままなら書く」という条件で7,000円を書き、版は2になります。
+        show: [t3]
+      - id: s7-4
+        text: Bも同じ条件で書こうとしますが、版はもう2なので、書き込みは失敗します。
+        show: [t4]
+      - id: s7-5
+        text: Bは読み直して、7,000円から2,000円を引き、5,000円を書きます。
+        show: [t5]
+      - id: s7-6
+        text: 上書きする前に気づけるので、更新は消えません。
+      - id: s7-7
+        text: Spring では、項目に @Version を付けると、この確かめを自動で行います。
+        narration: スプリングでは、項目にアットバージョンを付けると、この確かめを自動で行います。
+
+  - id: s8
+    pattern: recap
+    chapter: まとめ
+    heading: 今回のまとめ
+    items: [読んでから書く処理を探す, 引き算はDBの1文に任せる, 任せられなければ版の番号で守る]
+    segments:
+      - id: s8-1
+        text: 今回のまとめです。
+        show: [head]
+      - id: s8-2
+        text: まず、読んでから書く処理を探します。引き算をDBの1文に任せられないか考えます。
+        show: [items]
+      - id: s8-3
+        text: 任せられないときは、版の番号で上書きに気づけるようにします。

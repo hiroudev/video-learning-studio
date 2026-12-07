@@ -1,45 +1,56 @@
-# 型（pattern）一覧
+# 型（pattern）一覧 — 使う場面と使わない場面
 
-各型の書き方の完全な例は catalog.yaml（表現パターン集のカタログ動画の原本）にある。新しい台本を書くときは、使う型の例を catalog.yaml から探して、同じ項目名で書く。
+**型は、episode.md の「画面」を写す道具。** 先に画面を決めてから、この表で一番そのまま写せる型を探す。
+型の空欄を埋めることを目的にしない。そのままでは合わない型に画面を合わせて削るくらいなら、`diagram` で組む。
+各型の書き方の完全な例は catalog.yaml（表現パターン集のカタログ動画の原本）、diagram の例は samples/example/scenes.yaml。
 
-選び方の基準（表現パターン集 v0.2）:
-- 優先して使う5つ: build（段階ビルド図）、doc（資料フォーカス）、compare（対応比較）、question（問いと答え）、map（全体地図）。
+共通の決まり:
 - 動きは「説明対象が変わるときだけ、出現・強調・移動の1つを0.2〜0.5秒」。アクセント（pen, camera など）は1本で0〜2か所。
 - 正確さが要るもの（構成図・表・コード・数字）はコードで描く型を使い、画像生成は表紙・章扉・場面設定・たとえにだけ使う（img* の型）。画像に文字を入れない。
 - 左に色線のあるカード、意味のない丸いラベル、点滅のような装飾は使わない。キーメッセージは中央に置く。
 - shotfocus / shotclick（実画面キャプチャ）は画像の位置情報（boxes）が要るので、今の道具では手作業になる。必要なときは人に相談する。
 
-| 型 | 何に使うか（カタログの説明） | 項目 | show に書く要素 |
-| --- | --- | --- | --- |
-| key | 学習動画の表現パターン集です。 基本の二十二パターン、ここぞという場面のアクセント、画像生成を使う型を、順に見ていきます。 | `message` `sub` | message, sub |
-| question | 一つめは、問いと答えです。回の冒頭で関心をつくります。 問いを中央に出し、少し間を置いてから、答えを同じ位置で示します。 | `question` `answer` | question, answer |
-| map | 回や章の見通しを、横一列の地図で示します。 今いる章だけに色を付けます。章の頭でこの地図に戻ると、途中から見る人も迷いません。 | `title` `steps` `current` | steps, current |
-| build | 仕組みを、ナレーションに合わせて一つずつ組み立てます。 文が進むたびに、要素が一つ増えます。 最後に、注目したいところを線で囲みます。 | `title` `nodes` `mark` `mark_label`（任意。囲みの下の言葉。未指定なら囲みだけ） | n1, n2, n3, n4, mark |
-| flow | やり取りの順番は、登場者を縦に並べて、矢印を上から順に引きます。 データの流れそのものを見せたいときだけ、粒が経路を移動します。 戻りの矢印で、結果が返る様子を示します。 | `title` `actors` `messages` | actors, m1, m2, m3, m4 |
-| layer | システムの層や組織の階層は、横長の層を下から積み上げます。 いま話している層だけを、明るくします。 | `title` `layers` `focus` | layers, focus |
-| compare | 二つの状態は、項目の順番と尺度をそろえて、左右に並べます。 差がある行だけを強調します。 | `title` `left` `right` `rows` `focus` | rows, focus |
-| matrix | 優先順位や分類は、二本の軸と四つの区画で整理します。 注目する点だけ色を付けます。軸の意味と、例示か実測かは必ず書きます。 | `title` `xLabel` `yLabel` `points` `focusLabel` `notice` | axes, points, focus |
-| bars | 推移や比較は、棒グラフで示します。注目する値だけ色と数字を付けます。 数字のカウントアップはせず、棒が伸びる程度の動きにとどめます。 | `title` `notice` `unit` `items` `focus` | bars |
-| tree | 数字は、左から右へ分解していきます。 話している枝だけに色を付け、深さは三段までにします。 | `title` `root` `children` | root, level1, level2 |
-| doc | エクセルや帳票は、見慣れた見た目のまま映します。 見てほしい行の周りを少し暗くして、一か所に目を集めます。 | `title` `notice` `cols` `rows` `focus` | table, spot |
-| ui | 社内ツールの操作は、画面とカーソルで再現します。 押す場所に枠を出して、操作の順番を追えるようにします。 | `title` `app` `menu` `fields` `button` | cursor, frame |
-| code | 設定やコードは、説明している行だけを強調します。 変更した行だけを入れ替えると、どこを変えたかが追えます。 | `title` `lines` `focus` `change` | focus, change |
-| shotfocus | 実際の画面をキャプチャし、注目させたいところを重ねて示します。 個人名など映したくないところは、ぼかして伏せます。 操作の順番は、番号で示します。 見てほしい行だけを残し、周りを少 | `title` `image` `mask` `steps` `focus` | image, mask, steps, focus |
-| shotclick | カーソルを動かし、押す場所を一度だけ示します。 小さいボタンは、少し寄って見せます。 囲みの位置は画面から自動で取るので、撮り直してもずれません。 | `title` `image` `mask` `target` `label` `zoom` | image, move, zoom, label |
-| talk | 現場の会話は、人のシルエットと吹き出しで見せます。 話している人の吹き出しだけを出し、最後に判断のポイントを中央に置きます。 | `title` `bubbles` `point` | b1, b2, point |
-| decision | 業務の判断基準は、分岐を上から順に開きます。 例外の枝は、点線で別に扱います。 | `title` `question` `yes` `no` `exception` | q, yes, no, exception |
-| worked | やり方を例題で見せてから、同じ形の類題を出します。 類題の答えは、一時停止のあとに示します。 | `title` `steps` `tries` | steps, tries |
-| timeline | 一日の流れや段階は、横の線に時刻と出来事を並べます。 注目する出来事へ、印が移動します。 | `title` `events` `focus` | line, move |
-| recap | 回の最後は、振り返りです。 三つまでの項目を、行動に結びつく書き方で並べます。 | `heading` `items` | head, items |
-| term | 新しい用語は、中央に大きく出します。 定義は一文で、四十字程度までにします。 | `word` `reading` `definition` | word, def |
-| next | 動画の終わりに、補足教材で何ができるかを一行で案内します。 | `material` | link |
-| pen | ここからはアクセントです。まず、線を描く動き。 下線や矢印を、話すタイミングで引きます。 | `title` `message` `from` `to` | msg, under, arc |
-| camera | カメラワークは、全体図から一部へ寄って、細かいところを見せます。 見終わったら引いて、全体のどこだったかを確かめます。 | `title` `parts` `focus` `details` | zoom, back |
-| imgcover | ここからは、画像生成を使う型です。まず、表紙と章扉。 文字のない情景を生成し、題名はコードで重ねます。画像には文字を入れません。 | `image` `heading` `sub` | band, title, sub |
-| imgstyle | シリーズの画像は、同じ配色と画風の指定で生成して、見た目をそろえます。 承認した画像は台帳に記録して、使い回します。 | `title` `images` `rule` | images, rule |
-| imgstage | 場面設定は、背景だけを生成します。 人物は図形のシルエットにして、吹き出しはコードで重ねます。 | `image` `bubbles` | b1, b2 |
-| imgmeta | 抽象的な仕組みは、身近な物のイラストにたとえます。 横に正確な図を並べて、たとえとの対応を示します。 | `title` `image` `steps` | image, steps |
-| imgnote | 情景の中の注目点は、囲みと引き出し線をコードで重ねます。 画像を差し替えたら、囲みの位置も確かめ直します。 | `title` `image` `callouts` | image, c1, c2 |
-| imgquiz | 同じ画像を、問いと解説の両方に使います。 少し考える時間を取ってから、 答えの場所を囲みます。生成する枚数を抑えられます。 | `image` `question` `answer` | image, question, wait, answer |
-| imgba | 前と後は、同じ原画を部分編集して二枚つくります。 比べたい場所以外は変わらないので、違いが一目でわかります。 | `title` `images` `left` `right` `diff` `note` | before, after, diff, note |
-| imgzoom | 静止画には、ゆっくり寄る程度の動きだけを付けます。 寄りすぎて、主題が切れないように気をつけます。 | `image` `focus` | zoom |
+## よく迷う所
+
+- **仕組み・因果を見せたい**: まず「各時点の状態（数字）」「合流・分岐」「同じ形での前後比較」が要るかを考える。要るなら diagram。要らない一本道なら build、登場者のやり取りの順番だけなら flow。
+- **build の箱が一般論になる**（「入力 → 処理 → 出力」のように、どの話にも当てはまる）: 型が悪いのではなく、画面に具体例が入っていない。数字や状態を入れられる diagram にするか、話を具体例に戻す。
+- **compare と diagram**: 項目ごとに言葉で比べるなら compare。動きや順番の違いを比べるなら、前と後を同じ座標の diagram で2シーンにする。
+- **key を続けない**: 文字だけの画面が2シーン続いたら、どちらかは具体例を見せる画面にできないか考える。
+
+## 一覧
+
+| 型 | 使う場面 | 使わない場面（代わり） | 項目 | show に書く要素 |
+| --- | --- | --- | --- | --- |
+| diagram | 既存の型に無い図: 各時点の状態を並べる、2本が1つに合流する、同じ形で前と後を比べる、図の中に具体的な数字を置く | 既存の型でそのまま描ける図（その型を使う）。理由が言えないとき | `title` `elements`（書き方は SKILL.md「diagram の書き方」） | elements の `g` の名前 |
+| key | 回の結論・章の結論を1文で残す | 説明の途中（画面が文字だけになる）。続けて使う | `message` `sub` | message, sub |
+| question | 回や章の冒頭で、答えを知りたくなる問いを出す | 答えがすぐ分かる問い、問いの形にしただけの見出し | `question` `answer` | question, answer |
+| map | 回や章の見通し、長い回で今どこかを示す | 3章未満の短い回 | `title` `steps` `current` | steps, current |
+| build | 一本道の手順・組み立てを、文に合わせて1つずつ足す | 合流・分岐・各時点の状態がある（diagram）。箱が一般論になる | `title` `nodes` `mark` `mark_label`（任意） | n1, n2, n3, n4, mark |
+| flow | 登場者どうしのやり取りの順番（誰が誰に何を送ったか） | 各時点の値の変化が肝（diagram で状態の列を持つ） | `title` `actors` `messages` | actors, m1, m2, m3, m4 |
+| layer | システムの層・組織の階層のうち、今話す層を示す | 層の間のやり取りが肝（flow / diagram） | `title` `layers` `focus` | layers, focus |
+| compare | 2つの状態・やり方を、同じ項目と尺度で比べる | 3つ以上を比べる（表: doc）。動きや順番の違い（diagram 2シーン） | `title` `left` `right` `rows` `focus` | rows, focus |
+| matrix | 2つの軸で優先順位・分類を整理する | 軸の意味を説明できないとき | `title` `xLabel` `yLabel` `points` `focusLabel` `notice` | axes, points, focus |
+| bars | 量の比較・推移で、注目する1つの値を示す | 数字が2つだけ（文で言う / diagram） | `title` `notice` `unit` `items` `focus` | bars |
+| tree | 数字や要因を左から右へ分解する（3段まで） | 分解でなく順番の話 | `title` `root` `children` | root, level1, level2 |
+| doc | 帳票・Excel・表を見慣れた見た目で映し、1か所に目を集める | 表で言いたいことが1行だけ（文で言う） | `title` `notice` `cols` `rows` `focus` | table, spot |
+| ui | 社内ツールの操作の順番（押す場所） | 実画面がある（shotfocus / shotclick） | `title` `app` `menu` `fields` `button` | cursor, frame |
+| code | 実物のコード・設定の、話している1行を示す。変えた行を入れ替える | 2か所以上の行の関係が肝（読み上げで補うか、シーンを分ける） | `title` `lines` `focus` `change` | focus, change |
+| shotfocus | 実画面のキャプチャで、注目する所を示す（伏せ字つき） | 画面の準備ができていない | `title` `image` `mask` `steps` `focus` | image, mask, steps, focus |
+| shotclick | 実画面で、押す場所を1つ示す | 同上 | `title` `image` `mask` `target` `label` `zoom` | image, move, zoom, label |
+| talk | 現場の会話から問題に気づく場面 | 会話が説明の言い換えになるだけ | `title` `bubbles` `point` | b1, b2, point |
+| decision | 判断の分岐（はい/いいえ、例外） | 分岐が1つだけ（文で言う） | `title` `question` `yes` `no` `exception` | q, yes, no, exception |
+| worked | 例題で手順を見せ、類題を一時停止で考えさせる | 手順が1つで終わる | `title` `steps` `tries` | steps, tries |
+| timeline | 一日の流れや段階を時刻に沿って並べる | 処理どうしの順番（flow / diagram） | `title` `events` `focus` | line, move |
+| recap | 回の最後に、行動に結びつく形で3つまで振り返る | 用語を並べるだけ（行動の形に書き直す） | `heading` `items` | head, items |
+| term | 新しい用語を、具体例を見せたあとに1文で定義する | 具体例より先に出す | `word` `reading` `definition` | word, def |
+| next | 動画の終わりに補足教材を案内する | 補足教材が無い | `material` | link |
+| pen | 下線や矢印を話すタイミングで引く（アクセント） | 1本で3か所以上 | `title` `message` `from` `to` | msg, under, arc |
+| camera | 全体図から一部へ寄り、また引いて位置を確かめる（アクセント） | 寄らなくても読める図 | `title` `parts` `focus` `details` | zoom, back |
+| imgcover | 表紙・章扉（文字のない情景＋コードの題名） | 中身の説明 | `image` `heading` `sub` | band, title, sub |
+| imgstyle | シリーズの画像の画風をそろえる様子を示す | 通常の回 | `title` `images` `rule` | images, rule |
+| imgstage | 場面設定（背景だけ生成し、人はシルエット、吹き出しはコード） | 正確さが要る図 | `image` `bubbles` | b1, b2 |
+| imgmeta | 抽象的な仕組みを身近な物にたとえ、正確な図と並べる | たとえが仕組みと1対1で対応しない | `title` `image` `steps` | image, steps |
+| imgnote | 情景の中の注目点を囲みと引き出し線で示す | 実画面（shotfocus） | `title` `image` `callouts` | image, c1, c2 |
+| imgquiz | 同じ画像で問いと解説をする | 答えが画像の中に無い | `image` `question` `answer` | image, question, wait, answer |
+| imgba | 前と後を同じ原画の部分編集で比べる | 言葉で比べられる（compare） | `title` `images` `left` `right` `diff` `note` | before, after, diff, note |
+| imgzoom | 静止画にゆっくり寄るだけの動き | 主題が切れるほど寄る | `image` `focus` | zoom |

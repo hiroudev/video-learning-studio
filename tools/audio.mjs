@@ -103,7 +103,7 @@ export async function main([id]) {
         }
         const dur = Math.ceil(wavSeconds(readFileSync(path)) * fps);
         segs.push({id: sg.id, startFrame: local, durationFrames: dur, audio: `audio/${file}`,
-          transcript: sg.text, subtitle: sg.text, narration, show: sg.show ?? []});
+          transcript: sg.text, subtitle: sg.sub ?? sg.text, narration, show: sg.show ?? []});
         allSegIds.push(sg.id);
         local += dur;
         if (i < sc.segments.length - 1) local += ms2f(sg.pause_after_ms ?? spec.voice.pause_after_ms);
